@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BekalLangit — Kisah Lengkap 25 Nabi, Kalender Hijriah & Platform Islami</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-night: #041311;
+      --bg-emerald: #07221d;
+      --surface-glass: rgba(9, 34, 29, 0.85);
+      --border-gold: rgba(245, 196, 81, 0.35);
+      --border-glass: rgba(255, 255, 255, 0.14);
+      --gold-primary: #f5c451;
+      --gold-soft: #fde68a;
+      --emerald-glow: #10b981;
+      --cyan-accent: #2dd4bf;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --grad-islamic: linear-gradient(135deg, #10b981, #059669, #d97706);
+      --grad-gold: linear-gradient(135deg, #f59e0b, #fbbf24, #10b981);
+    }
+
+    body.light-mode {
+      --bg-night: #f0fdf4;
+      --bg-emerald: #dcfce7;
+      --surface-glass: rgba(255, 255, 255, 0.92);
+      --border-gold: rgba(217, 119, 6, 0.4);
+      --border-glass: rgba(15, 23, 42, 0.12);
+      --gold-primary: #d97706;
+      --gold-soft: #b45309;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      transition: background-color 0.25s, color 0.25s;
+    }
+
+    body {
+      background: radial-gradient(circle at top, var(--bg-emerald) 0%, var(--bg-night) 70%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    h1, h2, h3, .title-font { font-family: 'Space Grotesk', sans-serif; }
+
+    .arabic-text {
+      font-family: 'Amiri', serif;
+      font-size: 1.75rem;
+      line-height: 2.2;
+      direction: rtl;
+      text-align: right;
+      color: var(--gold-soft);
+      margin: 12px 0;
+    }
+
+    #islamic-sky-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .hidden { display: none !important; }
+
+    .glass-card {
+      background: var(--surface-glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-gold);
+      border-radius: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .btn-primary {
+      background: var(--grad-islamic);
+      color: #fff;
+      border: none;
+      padding: 11px 20px;
+      border-radius: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: 0.2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(16, 185, 129, 0.35); }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #d97706, #f59e0b);
+      color: #041311;
+      border: none;
+      padding: 11px 20px;
+      border-radius: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-gold:hover { transform: translateY(-2px); }
+
+    .btn-ghost {
+      background: rgba(148, 163, 184, 0.12);
+      color: var(--text-main);
+      border: 1px solid var(--border-glass);
+      padding: 9px 15px;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 0.84rem;
+    }
+    .btn-ghost:hover { border-color: var(--gold-primary); background: rgba(245, 196, 81, 0.15); }
+
+    /* ================= LOGIN SCREEN ================= */
+    #login-screen {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .login-card { width: 100%; max-width: 440px; padding: 36px 28px; text-align: center; margin-top: 38px; }
+    .logo-circle {
+      width: 96px; height: 96px; border-radius: 50%; margin: -84px auto 16px;
+      padding: 4px; background: var(--grad-gold);
+      box-shadow: 0 0 35px rgba(245, 196, 81, 0.5);
+    }
+    .logo-circle-inner {
+      width: 100%; height: 100%; border-radius: 50%; background: #051b17;
+      display: flex; align-items: center; justify-content: center; font-size: 2.2rem;
+    }
+    .login-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; background: rgba(0,0,0,0.25); padding: 6px; border-radius: 14px; margin: 18px 0; }
+    .login-tab { padding: 9px 6px; border-radius: 10px; border: none; background: transparent; color: var(--text-muted); font-weight: 700; font-size: 0.84rem; cursor: pointer; }
+    .login-tab.active { background: rgba(245, 196, 81, 0.25); color: var(--gold-soft); }
+
+    .input-group { text-align: left; margin-bottom: 14px; }
+    .input-group label { display: block; font-size: 0.82rem; color: var(--text-muted); margin-bottom: 6px; font-weight: 600; }
+    .input-field {
+      width: 100%; padding: 12px 14px; border-radius: 13px; border: 1px solid var(--border-glass);
+      background: rgba(15, 23, 42, 0.25); color: var(--text-main); font-size: 0.94rem; outline: none;
+    }
+    .input-field:focus { border-color: var(--gold-primary); }
+
+    /* ================= MAIN APP ================= */
+    #app-container { position: relative; z-index: 10; max-width: 1160px; margin: 0 auto; padding: 18px 16px 90px; }
+
+    .top-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; margin-bottom: 18px; flex-wrap: wrap; }
+    .stats-bar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+    .pill {
+      padding: 6px 13px; border-radius: 999px; font-weight: 700; font-size: 0.82rem;
+      border: 1px solid var(--gold-primary); background: rgba(245, 196, 81, 0.15); color: var(--gold-soft);
+    }
+    .pill-streak { border-color: #10b981; background: rgba(16, 185, 129, 0.15); color: #10b981; }
+
+    .daily-quote-card {
+      padding: 20px 24px; margin-bottom: 20px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(245, 196, 81, 0.14));
+      border: 1px solid var(--gold-primary); border-radius: 22px;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+    }
+
+    .nav-bar { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-bottom: 22px; }
+    @media (max-width: 980px) { .nav-bar { grid-template-columns: repeat(4, 1fr); } }
+    @media (max-width: 540px) { .nav-bar { grid-template-columns: repeat(2, 1fr); } }
+
+    .nav-btn {
+      padding: 13px 8px; border-radius: 16px; border: 1px solid var(--border-glass);
+      background: var(--surface-glass); color: var(--text-main); cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 5px; font-weight: 700; font-size: 0.82rem;
+      transition: 0.2s;
+    }
+    .nav-btn span.icon { font-size: 1.35rem; }
+    .nav-btn.active { border-color: var(--gold-primary); background: rgba(245, 196, 81, 0.18); transform: translateY(-2px); }
+
+    .grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-top: 16px; }
+    .item-card {
+      padding: 20px; border-radius: 20px; background: rgba(148, 163, 184, 0.06);
+      border: 1px solid var(--border-glass); position: relative; transition: 0.2s;
+    }
+    .item-card:hover { border-color: var(--gold-primary); transform: translateY(-2px); }
+
+    .badge-gold {
+      display: inline-block; background: rgba(245, 196, 81, 0.2); color: var(--gold-soft);
+      font-size: 0.74rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; margin-bottom: 8px;
+    }
+    .card-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; align-items: center; }
+
+    /* ================= ISLAMIC CALENDAR STYLING ================= */
+    .islamic-cal-wrapper {
+      background: linear-gradient(145deg, rgba(6, 78, 59, 0.45), rgba(4, 19, 17, 0.88));
+      border: 1.5px solid var(--gold-primary);
+      border-radius: 24px;
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    body.light-mode .islamic-cal-wrapper {
+      background: linear-gradient(145deg, rgba(220, 252, 231, 0.92), rgba(255, 255, 255, 0.96));
+    }
+    .cal-header-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-gold);
+      margin-bottom: 18px;
+    }
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: var(--gold-soft);
+      margin-bottom: 8px;
+    }
+    .cal-days-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+    }
+    .cal-day-cell {
+      aspect-ratio: 1 / 0.82;
+      min-height: 54px;
+      border-radius: 14px;
+      border: 1px solid var(--border-glass);
+      background: rgba(148, 163, 184, 0.06);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      padding: 6px;
+      transition: 0.2s;
+    }
+    .cal-day-cell:hover {
+      border-color: var(--gold-primary);
+      background: rgba(245, 196, 81, 0.16);
+      transform: translateY(-2px);
+    }
+    .cal-day-cell.today {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.35), rgba(245, 196, 81, 0.3));
+      border: 2px solid #10b981;
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.3);
+    }
+    .cal-day-cell.selected {
+      border: 2px solid var(--gold-primary);
+      background: rgba(245, 196, 81, 0.25);
+    }
+    .cal-day-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+    .cal-event-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold-primary);
+      margin-top: 4px;
+    }
+    .cal-story-box {
+      margin-top: 22px;
+      padding: 22px;
+      border-radius: 20px;
+      background: rgba(245, 196, 81, 0.08);
+      border: 1px solid var(--border-gold);
+    }
+
+    /* Mini Game & Quiz */
+    .word-bank, .answer-slot {
+      display: flex; flex-wrap: wrap; gap: 8px; min-height: 54px; padding: 12px;
+      border-radius: 14px; border: 1px dashed var(--gold-primary); background: rgba(0,0,0,0.15); margin: 12px 0;
+    }
+    .word-chip {
+      padding: 8px 14px; border-radius: 10px; background: var(--grad-islamic); color: #fff;
+      font-weight: 700; cursor: pointer; font-size: 0.92rem; border: none;
+    }
+    .word-chip.used { opacity: 0.35; pointer-events: none; }
+
+    .quiz-option {
+      width: 100%; text-align: left; padding: 13px 16px; border-radius: 14px;
+      border: 1px solid var(--border-glass); background: rgba(148, 163, 184, 0.08);
+      color: var(--text-main); font-weight: 600; margin-bottom: 10px; cursor: pointer;
+    }
+    .quiz-option.correct { background: rgba(16, 185, 129, 0.3); border-color: #10b981; }
+    .quiz-option.wrong { background: rgba(244, 63, 94, 0.3); border-color: #f43f5e; }
+
+    .app-section { animation: fadeIn 0.35s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+
+  <canvas id="islamic-sky-canvas"></canvas>
+
+  <!-- ================= LOGIN SCREEN ================= -->
+  <section id="login-screen">
+    <div class="glass-card login-card">
+      <div class="logo-circle"><div class="logo-circle-inner">☪️</div></div>
+      <h1 style="font-size: 1.8rem; color: var(--gold-soft);">BekalLangit</h1>
+      <p style="color: var(--text-muted); font-size: 0.88rem; margin-top: 4px;">Kisah Lengkap 25 Nabi, Kalender Hijriah & Doa Harian</p>
+
+      <div class="login-tabs">
+        <button type="button" class="login-tab active" onclick="switchLoginTab('google', this)">Google</button>
+        <button type="button" class="login-tab" onclick="switchLoginTab('email', this)">Email</button>
+        <button type="button" class="login-tab" onclick="switchLoginTab('wa', this)">WhatsApp</button>
+      </div>
+
+      <div class="input-group">
+        <label>Nama Lengkap / Panggilan</label>
+        <input type="text" id="login-name" class="input-field" placeholder="Masukkan nama kamu..." />
+      </div>
+
+      <div id="tab-login-google">
+        <div class="input-group">
+          <label>Email Google</label>
+          <input type="email" id="login-google" class="input-field" placeholder="kamu@gmail.com" />
+        </div>
+        <button type="button" class="btn-gold" style="width: 100%;" onclick="submitLogin('Google')">Masuk dengan Akun Google</button>
+      </div>
+
+      <div id="tab-login-email" class="hidden">
+        <div class="input-group">
+          <label>Alamat Email</label>
+          <input type="email" id="login-email" class="input-field" placeholder="kamu@email.com" />
+        </div>
+        <button type="button" class="btn-primary" style="width: 100%;" onclick="submitLogin('Email')">Masuk dengan Email</button>
+      </div>
+
+      <div id="tab-login-wa" class="hidden">
+        <div class="input-group">
+          <label>Nomor WhatsApp</label>
+          <input type="tel" id="login-wa" class="input-field" placeholder="0812-3456-7890" />
+        </div>
+        <button type="button" class="btn-primary" style="width: 100%;" onclick="submitLogin('WhatsApp')">Masuk dengan WhatsApp</button>
+      </div>
+
+      <div style="margin-top: 14px; border-top: 1px solid var(--border-glass); padding-top: 12px;">
+        <button type="button" class="btn-ghost" style="width: 100%;" onclick="quickDemoLogin()">⚡ Masuk Cepat (Mode Tamu)</button>
+      </div>
+      <p id="login-msg" style="color: #fb7185; font-size: 0.82rem; margin-top: 10px;"></p>
+    </div>
+  </section>
+
+  <!-- ================= MAIN APP ================= -->
+  <main id="app-container" class="hidden">
+    <header class="glass-card top-header">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <span style="font-size: 1.7rem;">☪️</span>
+        <div>
+          <h2 style="font-size: 1.15rem; color: var(--gold-soft);">BekalLangit</h2>
+          <p id="top-greeting" style="font-size: 0.78rem; color: var(--text-muted);">Assalamu'alaikum</p>
+        </div>
+      </div>
+
+      <div class="stats-bar">
+        <div class="pill" id="header-hijri-pill">🌙 Memuat Hijriah...</div>
+        <div class="pill pill-streak">🔥 Streak: <span id="streak-badge">1</span> Hari</div>
+        <div class="pill">🏆 Skor: <span id="total-score-badge">0</span></div>
+        <button type="button" class="btn-ghost" onclick="toggleTheme()" id="theme-btn">☀️ Mode Terang</button>
+        <button type="button" class="btn-ghost" onclick="logout()">Keluar</button>
+      </div>
+    </header>
+
+    <!-- Daily Quote Card -->
+    <div class="daily-quote-card">
+      <div style="flex: 1; min-width: 240px;">
+        <span class="badge-gold">✨ Mutiara Hari Ini</span>
+        <p id="daily-quote-text" style="font-weight: 700; font-size: 1rem; line-height: 1.5; margin-bottom: 4px;"></p>
+        <small id="daily-quote-source" style="color: var(--cyan-accent); font-weight: 600;"></small>
+      </div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <button type="button" class="btn-ghost" onclick="nextDailyQuote()">🔄 Ganti</button>
+        <button type="button" class="btn-primary" onclick="shareDailyQuoteWA()">📲 Share ke WA</button>
+      </div>
+    </div>
+
+    <!-- Navigation Menu (7 Tabs termasuk Kalender Islam) -->
+    <nav class="nav-bar">
+      <button type="button" class="nav-btn active" data-sec="kalender" onclick="openSection('kalender')"><span class="icon">🌙</span><span>Kalender Islam</span></button>
+      <button type="button" class="nav-btn" data-sec="nabi" onclick="openSection('nabi')"><span class="icon">📖</span><span>25 Nabi</span></button>
+      <button type="button" class="nav-btn" data-sec="hadits" onclick="openSection('hadits')"><span class="icon">📜</span><span>Hadits</span></button>
+      <button type="button" class="nav-btn" data-sec="doa" onclick="openSection('doa')"><span class="icon">🤲</span><span>Doa Harian</span></button>
+      <button type="button" class="nav-btn" data-sec="game" onclick="openSection('game')"><span class="icon">🎮</span><span>Mini Game</span></button>
+      <button type="button" class="nav-btn" data-sec="jurnal" onclick="openSection('jurnal')"><span class="icon">📔</span><span>Jurnal & Favorit</span></button>
+      <button type="button" class="nav-btn" data-sec="profil" onclick="openSection('profil')"><span class="icon">👤</span><span>Profil & Pengingat</span></button>
+    </nav>
+
+    <!-- ================= 0. SECTION KALENDER ISLAM & PERISTIWA 25 NABI ================= -->
+    <section id="sec-kalender" class="app-section">
+      <div class="islamic-cal-wrapper">
+        <div class="cal-header-banner">
+          <div>
+            <span class="badge-gold">🕌 Kalender Hijriah Otomatis & Jejak Sirah</span>
+            <h2 id="cal-month-title" style="font-size: 1.65rem; color: var(--gold-soft);">Memuat Kalender...</h2>
+            <p id="cal-gregorian-sub" style="font-size: 0.85rem; color: var(--cyan-accent); margin-top: 2px;"></p>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+            <button type="button" class="btn-ghost" onclick="changeHijriMonth(-1)">◀ Bulan Sebelumnya</button>
+            <button type="button" class="btn-primary" onclick="resetToTodayHijri()">Hari Ini</button>
+            <button type="button" class="btn-ghost" onclick="changeHijriMonth(1)">Bulan Berikutnya ▶</button>
+          </div>
+        </div>
+
+        <!-- Nama-nama Hari Islami -->
+        <div class="cal-weekdays">
+          <div>Ahad</div>
+          <div>Isnain</div>
+          <div>Tsulatsa</div>
+          <div>Arbi'a</div>
+          <div>Khamis</div>
+          <div style="color: #10b981;">Jumu'ah</div>
+          <div>Sabt</div>
+        </div>
+
+        <!-- Kotak Tanggal Hijriah -->
+        <div id="cal-days-grid" class="cal-days-grid"></div>
+
+        <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 10px;">
+          💡 <em>Kalender otomatis menyesuaikan tanggal & bulan Hijriah hari ini. Klik tanggal mana saja untuk melihat rangkuman peristiwa para Nabi pada tanggal & bulan tersebut (titik emas = tanggal bersejarah utama).</em>
+        </p>
+
+        <!-- Rangkuman Kisah 25 Nabi pada Tanggal & Bulan Terpilih di Bawah Kalender -->
+        <div class="cal-story-box">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+            <span class="badge-gold" id="selected-hijri-badge">🌙 Peristiwa Pada Tanggal Ini</span>
+            <small id="cal-event-category" style="color: var(--cyan-accent); font-weight: 700;"></small>
+          </div>
+          <h3 id="cal-event-title" style="font-size: 1.35rem; color: var(--gold-soft); margin-bottom: 10px;"></h3>
+          <div id="cal-event-desc" style="line-height: 1.85; font-size: 0.96rem;"></div>
+          <div id="cal-related-prophet-btn" style="margin-top: 14px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 1. SECTION 25 NABI ================= -->
+    <section id="sec-nabi" class="app-section hidden">
+      <div id="prophet-list-view" class="glass-card" style="padding: 24px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+          <div>
+            <span class="badge-gold">Ensiklopedia Sirah Lengkap</span>
+            <h2>Kisah Lengkap 25 Nabi & Rasul</h2>
+          </div>
+          <input type="text" id="search-prophet" class="input-field" style="max-width: 250px;" placeholder="Cari nama nabi..." oninput="renderProphetGrid()">
+        </div>
+        <div id="prophet-grid" class="grid-cards"></div>
+      </div>
+
+      <div id="prophet-detail-view" class="glass-card hidden" style="padding: 26px;">
+        <button type="button" class="btn-ghost" onclick="backToProphetList()" style="margin-bottom: 14px;">← Kembali ke Daftar</button>
+        <span id="detail-badge" class="badge-gold">Nabi ke-1</span>
+        <h2 id="detail-title" style="font-size: 1.7rem; color: var(--gold-soft);"></h2>
+        <p id="detail-subtitle" style="color: var(--cyan-accent); font-weight: 600; margin-bottom: 18px;"></p>
+        <div id="detail-story" style="line-height: 1.85; font-size: 1rem;"></div>
+
+        <!-- Kuis Nabi -->
+        <div style="margin-top: 26px; padding: 20px; border-radius: 18px; background: rgba(245, 196, 81, 0.08); border: 1px solid var(--border-gold);">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+            <div>
+              <h3 style="color: var(--gold-soft);">🎯 Kuis Pemahaman Kisah (5 Soal)</h3>
+              <p style="font-size: 0.84rem; color: var(--text-muted);">Dapatkan +20 poin setiap jawaban benar!</p>
+            </div>
+            <button type="button" id="start-quiz-btn" class="btn-gold" onclick="startProphetQuiz()">Mulai Kuis 5 Soal</button>
+          </div>
+          <div id="quiz-playground" class="hidden" style="margin-top: 16px;">
+            <p id="quiz-progress" style="font-size: 0.84rem; color: var(--gold-primary); margin-bottom: 8px;"></p>
+            <h4 id="quiz-question-text" style="margin-bottom: 12px;"></h4>
+            <div id="quiz-options-container"></div>
+            <p id="quiz-feedback-msg" style="margin: 10px 0; font-weight: 700;"></p>
+            <button type="button" id="next-question-btn" class="btn-primary hidden" onclick="nextQuizQuestion()">Soal Berikutnya →</button>
+          </div>
+          <div id="quiz-result-box" class="hidden" style="text-align: center; margin-top: 14px;">
+            <h3 id="quiz-final-heading" style="color: var(--gold-soft);"></h3>
+            <button type="button" class="btn-gold" style="margin-top: 10px;" onclick="startProphetQuiz()">Ulangi Kuis</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 2. SECTION HADITS ================= -->
+    <section id="sec-hadits" class="app-section hidden">
+      <div class="glass-card" style="padding: 24px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+          <div>
+            <span class="badge-gold">Tuntunan Akhlak & Ilmu</span>
+            <h2>Hadits Pilihan</h2>
+          </div>
+          <input type="text" id="search-hadits" class="input-field" style="max-width: 250px;" placeholder="Cari topik hadits..." oninput="renderHadits()">
+        </div>
+        <div id="hadits-container" class="grid-cards"></div>
+      </div>
+    </section>
+
+    <!-- ================= 3. SECTION DOA HARIAN ================= -->
+    <section id="sec-doa" class="app-section hidden">
+      <div class="glass-card" style="padding: 24px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+          <div>
+            <span class="badge-gold">Amalan Sehari-hari & Mahasiswa</span>
+            <h2>Doa Harian</h2>
+          </div>
+          <input type="text" id="search-doa" class="input-field" style="max-width: 250px;" placeholder="Cari doa..." oninput="renderDoa()">
+        </div>
+        <div id="doa-container" class="grid-cards"></div>
+      </div>
+    </section>
+
+    <!-- ================= 4. SECTION MINI GAME ================= -->
+    <section id="sec-game" class="app-section hidden">
+      <div class="glass-card" style="padding: 26px; max-width: 680px; margin: 0 auto;">
+        <span class="badge-gold">Tantangan Interaktif Gen Z</span>
+        <h2>🎮 Mini Game: Susun Potongan Doa</h2>
+        <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 16px;">Klik potongan kata di bawah secara berurutan agar membentuk arti doa yang benar (+30 Poin)!</p>
+
+        <h3 id="game-title" style="color: var(--gold-soft); margin-bottom: 6px;"></h3>
+        <p style="font-size: 0.82rem; color: var(--text-muted);">Susunan Jawabanmu:</p>
+        <div id="answer-slot" class="answer-slot"></div>
+
+        <p style="font-size: 0.82rem; color: var(--text-muted);">Pilihan Kata Acak:</p>
+        <div id="word-bank" class="word-bank"></div>
+
+        <div style="display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap;">
+          <button type="button" class="btn-ghost" onclick="resetGameRound()">🔄 Reset Kata</button>
+          <button type="button" class="btn-primary" onclick="checkGameAnswer()">✅ Cek Jawaban</button>
+          <button type="button" class="btn-gold" onclick="nextGameRound()">Soal Berikutnya →</button>
+        </div>
+        <p id="game-feedback" style="margin-top: 14px; font-weight: 700;"></p>
+      </div>
+    </section>
+
+    <!-- ================= 5. SECTION JURNAL & FAVORIT ================= -->
+    <section id="sec-jurnal" class="app-section hidden">
+      <div class="grid-cards" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));">
+        <div class="glass-card" style="padding: 24px;">
+          <span class="badge-gold">Self-Reflection</span>
+          <h2 style="margin-bottom: 10px;">📔 Jurnal Syukur & Target</h2>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px;">Catat hal yang kamu syukuri atau target ibadah hari ini.</p>
+          <textarea id="journal-input" class="input-field" rows="3" placeholder="Alhamdulillah hari ini saya bersyukur karena..."></textarea>
+          <button type="button" class="btn-primary" style="margin-top: 10px; width: 100%;" onclick="addJournal()">💾 Simpan Catatan</button>
+          <div id="journal-list" style="margin-top: 16px; max-height: 300px; overflow-y: auto;"></div>
+        </div>
+
+        <div class="glass-card" style="padding: 24px;">
+          <span class="badge-gold">Tersimpan Cepat</span>
+          <h2 style="margin-bottom: 10px;">⭐ Doa & Hadits Favorit</h2>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px;">Kumpulan bacaan yang sudah kamu tandai dengan ikon bintang.</p>
+          <div id="favorites-list" style="max-height: 360px; overflow-y: auto;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 6. SECTION PROFIL & PENGINGAT ================= -->
+    <section id="sec-profil" class="app-section hidden">
+      <div class="glass-card" style="padding: 26px; max-width: 600px; margin: 0 auto;">
+        <span class="badge-gold">Pengaturan & Pencapaian</span>
+        <h2 style="margin-bottom: 16px;">Profil Saya</h2>
+
+        <div class="input-group">
+          <label>Nama Lengkap</label>
+          <input type="text" id="prof-name-input" class="input-field">
+        </div>
+        <div class="input-group">
+          <label>Status / Jurusan Kuliah</label>
+          <input type="text" id="prof-nim-input" class="input-field">
+        </div>
+        <button type="button" class="btn-gold" style="width: 100%; margin-bottom: 20px;" onclick="saveProfile()">💾 Simpan Profil</button>
+
+        <div style="padding: 16px; border-radius: 16px; background: rgba(16, 185, 129, 0.1); border: 1px solid #10b981; margin-bottom: 20px;">
+          <h3 style="font-size: 1rem; margin-bottom: 6px;">⏰ Pengingat Doa & Hadits Harian</h3>
+          <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 10px;">Atur jam pengingat harian di browser kamu.</p>
+          <div style="display: flex; gap: 10px;">
+            <input type="time" id="reminder-time" class="input-field" value="07:00" style="max-width: 150px;">
+            <button type="button" class="btn-primary" onclick="setDailyReminder()">Aktifkan Pengingat</button>
+          </div>
+          <p id="reminder-status" style="font-size: 0.8rem; color: #10b981; margin-top: 8px;"></p>
+        </div>
+
+        <h3 style="margin-bottom: 10px; color: var(--gold-soft);">🏅 Lencana Pencapaian</h3>
+        <div id="badges-list" style="display: flex; gap: 8px; flex-wrap: wrap;"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function playUISound(type = 'click') {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        if (type === 'success') {
+          osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(783.99, ctx.currentTime + 0.15);
+        } else {
+          osc.frequency.setValueAtTime(440, ctx.currentTime);
+        }
+        gain.gain.setValueAtTime(0.06, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.18);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.18);
+      } catch (e) {}
+    }
+
+    const sky = document.getElementById('islamic-sky-canvas');
+    const sCtx = sky.getContext('2d');
+    let stars = [];
+    function initSky() {
+      sky.width = window.innerWidth; sky.height = window.innerHeight;
+      stars = Array.from({ length: 80 }, () => ({
+        x: Math.random() * sky.width, y: Math.random() * sky.height * 0.8,
+        r: Math.random() * 1.6 + 0.4, a: Math.random(), s: Math.random() * 0.015 + 0.005
+      }));
+    }
+    window.addEventListener('resize', initSky); initSky();
+    function drawSky() {
+      sCtx.clearRect(0, 0, sky.width, sky.height);
+      stars.forEach(st => {
+        st.a += st.s; if (st.a > 1 || st.a < 0.2) st.s *= -1;
+        sCtx.beginPath(); sCtx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+        sCtx.fillStyle = `rgba(253, 230, 138, ${st.a})`; sCtx.fill();
+      });
+      requestAnimationFrame(drawSky);
+    }
+    drawSky();
+
+    function toggleTheme() {
+      playUISound();
+      document.body.classList.toggle('light-mode');
+      const isLight = document.body.classList.contains('light-mode');
+      document.getElementById('theme-btn').textContent = isLight ? '🌙 Mode Gelap' : '☀️ Mode Terang';
+    }
+
+    let currentUser = null;
+    try { currentUser = JSON.parse(localStorage.getItem('bekalLangitUser')); } catch(e) {}
+    let totalScore = parseInt(localStorage.getItem('bekalLangitTotalScore') || '0');
+    let favorites = JSON.parse(localStorage.getItem('bekalLangitFavs') || '[]');
+    let journals = JSON.parse(localStorage.getItem('bekalLangitJournals') || '[]');
+
+    function checkStreak() {
+      let streak = parseInt(localStorage.getItem('bekalLangitStreak') || '1');
+      let last = localStorage.getItem('bekalLangitLastLogin');
+      let today = new Date().toDateString();
+      if (last !== today) {
+        if (last && Math.floor((new Date(today) - new Date(last)) / 86400000) === 1) streak++;
+        else if (last) streak = 1;
+        localStorage.setItem('bekalLangitStreak', streak);
+        localStorage.setItem('bekalLangitLastLogin', today);
+      }
+      return streak;
+    }
+
+    function switchLoginTab(type, btn) {
+      playUISound();
+      document.querySelectorAll('.login-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      ['google', 'email', 'wa'].forEach(t => document.getElementById('tab-login-' + t).classList.toggle('hidden', t !== type));
+    }
+
+    function submitLogin(provider) {
+      playUISound('success');
+      const nameVal = document.getElementById('login-name').value.trim();
+      let contact = '';
+      if (provider === 'Google') contact = document.getElementById('login-google').value.trim();
+      else if (provider === 'Email') contact = document.getElementById('login-email').value.trim();
+      else contact = document.getElementById('login-wa').value.trim();
+
+      if (!contact && !nameVal) {
+        document.getElementById('login-msg').textContent = 'Silakan isi nama atau akun terlebih dahulu.';
+        return;
+      }
+      currentUser = {
+        name: nameVal || (contact ? contact.split('@')[0] : 'Sahabat BekalLangit'),
+        nim: 'Mahasiswa',
+        contact: contact || 'Akun Terdaftar'
+      };
+      localStorage.setItem('bekalLangitUser', JSON.stringify(currentUser));
+      initApp();
+    }
+
+    function quickDemoLogin() {
+      playUISound('success');
+      currentUser = { name: 'Sahabat Muslim', nim: 'Mahasiswa', contact: 'Tamu' };
+      localStorage.setItem('bekalLangitUser', JSON.stringify(currentUser));
+      initApp();
+    }
+
+    function initApp() {
+      if (!currentUser) return;
+      document.getElementById('login-screen').classList.add('hidden');
+      document.getElementById('app-container').classList.remove('hidden');
+      document.getElementById('top-greeting').textContent = `Assalamu'alaikum, ${currentUser.name}`;
+      document.getElementById('prof-name-input').value = currentUser.name;
+      document.getElementById('prof-nim-input').value = currentUser.nim || 'Mahasiswa';
+      document.getElementById('streak-badge').textContent = checkStreak();
+      updateScore(0);
+      renderBadges();
+      renderJournals();
+      renderFavorites();
+      initIslamicCalendar();
+    }
+
+    function saveProfile() {
+      playUISound('success');
+      currentUser.name = document.getElementById('prof-name-input').value.trim() || currentUser.name;
+      currentUser.nim = document.getElementById('prof-nim-input').value.trim();
+      localStorage.setItem('bekalLangitUser', JSON.stringify(currentUser));
+      document.getElementById('top-greeting').textContent = `Assalamu'alaikum, ${currentUser.name}`;
+      alert('✅ Profil berhasil disimpan!');
+    }
+
+    function logout() { localStorage.removeItem('bekalLangitUser'); location.reload(); }
+
+    function updateScore(add) {
+      totalScore += add;
+      localStorage.setItem('bekalLangitTotalScore', totalScore);
+      document.getElementById('total-score-badge').textContent = totalScore;
+      renderBadges();
+    }
+
+    function openSection(sec) {
+      playUISound();
+      document.querySelectorAll('.app-section').forEach(s => s.classList.add('hidden'));
+      document.getElementById('sec-' + sec).classList.remove('hidden');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.sec === sec));
+    }
+
+    const dailyQuotes = [
+      { text: "Barangsiapa menempuh suatu jalan untuk menuntut ilmu, maka Allah akan memudahkan baginya jalan menuju surga.", source: "HR. Muslim" },
+      { text: "Sebaik-baik manusia adalah yang paling bermanfaat bagi manusia lainnya.", source: "HR. Ahmad" },
+      { text: "Rabbi zidnii 'ilman warzuqnii fahman — Ya Tuhanku, tambahkanlah ilmu kepadaku dan berilah aku pemahaman.", source: "Doa Menuntut Ilmu" },
+      { text: "Senyummu di hadapan saudaramu adalah sedekah bagimu.", source: "HR. Tirmidzi" }
+    ];
+    let quoteIdx = Math.floor(Math.random() * dailyQuotes.length);
+    function renderDailyQuote() {
+      document.getElementById('daily-quote-text').textContent = `"${dailyQuotes[quoteIdx].text}"`;
+      document.getElementById('daily-quote-source').textContent = `— ${dailyQuotes[quoteIdx].source}`;
+    }
+    function nextDailyQuote() {
+      playUISound();
+      quoteIdx = (quoteIdx + 1) % dailyQuotes.length;
+      renderDailyQuote();
+    }
+    function shareDailyQuoteWA() {
+      playUISound();
+      const q = dailyQuotes[quoteIdx];
+      const msg = encodeURIComponent(`✨ *Mutiara Hari Ini dari BekalLangit*\n\n"${q.text}"\n(${q.source})`);
+      window.open(`https://wa.me/?text=${msg}`, '_blank');
+    }
+    renderDailyQuote();
+
+    /* ================= KALENDER ISLAM OTOMATIS & PERISTIWA 25 NABI ================= */
+    const hijriMonths = [
+      "Muharram", "Safar", "Rabiul Awal", "Rabiul Akhir",
+      "Jumadil Awal", "Jumadil Akhir", "Rajab", "Sya'ban",
+      "Ramadhan", "Syawal", "Dzulqa'dah", "Dzulhijjah"
+    ];
+
+    const hijriProphetEvents = {
+      "1-1": { title: "1 Muharram: Hijrah Nabi Muhammad SAW & Tahun Baru Islam", prophetNum: 25, desc: "Bulan Muharram membuka kalender Islam yang menandai peristiwa hijrah Nabi Muhammad SAW dari Makkah ke Madinah. Ini juga menjadi pengingat perjuangan seluruh nabi terdahulu sejak Nabi Adam AS hingga Nabi Muhammad SAW dalam menegakkan tauhid." },
+      "1-10": { title: "10 Muharram (Hari Asyura): Keselamatan Para Nabi Besar", prophetNum: 14, desc: "Pada tanggal 10 Muharram terjadi banyak peristiwa agung para nabi: Allah menerima taubat Nabi Adam AS, bahtera Nabi Nuh AS berlabuh dengan selamat di Gunung Judi setelah banjir besar, Nabi Ibrahim AS diselamatkan dari kobaran api Raja Namrud, Nabi Musa AS beserta Bani Israil diselamatkan melalui terbelahnya Laut Merah, dan Nabi Yunus AS dikeluarkan dari perut ikan paus." },
+      "2-27": { title: "27 Safar: Awal Perjalanan Hijrah dari Gua Tsur", prophetNum: 25, desc: "Pada akhir bulan Safar, Nabi Muhammad SAW bersama sahabat Abu Bakar Ash-Shiddiq meninggalkan Makkah menuju Gua Tsur sebelum melanjutkan hijrah ke Madinah dengan perlindungan penuh dari Allah SWT." },
+      "3-12": { title: "12 Rabiul Awal: Kelahiran Nabi Muhammad SAW (Khatamul Anbiya)", prophetNum: 25, desc: "Pada 12 Rabiul Awal lahir manusia paling mulia penutup seluruh rangkaian 25 nabi dan rasul, Nabi Muhammad SAW di Makkah. Pada bulan Rabiul Awal ini pula beliau tiba dengan selamat di Madinah dan membangun Masjid Quba serta Masjid Nabawi." },
+      "4-10": { title: "10 Rabiul Akhir: Keteguhan Dakwah & Amanah Para Rasul", prophetNum: 6, desc: "Bulan Rabiul Akhir mengisahkan kesinambungan dakwah tauhid para rasul dari keturunan Nabi Ibrahim AS, Nabi Ishaq AS, hingga Nabi Ya'qub AS yang selalu bersabar menjaga kemurnian akidah umatnya." },
+      "5-15": { title: "15 Jumadil Awal: Kesabaran Agung Nabi Ayyub & Nabi Ya'qub AS", prophetNum: 12, desc: "Pada pertengahan Jumadil Awal, kita merenungi keteguhan hati Nabi Ayyub AS menghadapi ujian penyakit berat dan hilangnya harta, serta kesabaran indah (Shabrun Jamil) Nabi Ya'qub AS hingga dipertemukan kembali dengan putranya Nabi Yusuf AS." },
+      "6-20": { title: "20 Jumadil Akhir: Keikhlasan Nabi Ismail & Keteguhan Nabi Saleh AS", prophetNum: 8, desc: "Bulan Jumadil Akhir mengingatkan pada keikhlasan Nabi Ismail AS saat menjalankan perintah Allah bersama ayahandanya Nabi Ibrahim AS di Makkah, serta keteguhan Nabi Saleh AS menghadapi kaum Tsamud." },
+      "7-27": { title: "27 Rajab: Isra' Mi'raj Nabi Muhammad SAW & Pertemuan Para Nabi", prophetNum: 25, desc: "Pada malam 27 Rajab, Allah SWT memperjalankan Nabi Muhammad SAW dari Masjidil Haram ke Masjidil Aqsa lalu naik menembus lapisan langit hingga Sidratul Muntaha. Di setiap lapisan langit beliau berjumpa dengan para nabi terdahulu (Adam, Isa, Yahya, Yusuf, Idris, Harun, Musa, dan Ibrahim AS) serta menerima perintah shalat lima waktu." },
+      "8-15": { title: "15 Sya'ban (Nisfu Sya'ban): Pemindahan Kiblat ke Ka'bah Ibrahim", prophetNum: 6, desc: "Pada pertengahan bulan Sya'ban terjadi peristiwa bersejarah pemindahan arah kiblat umat Islam dari Baitul Maqdis menuju Ka'bah (Baitullah) di Masjidil Haram yang dahulu dibangun oleh Nabi Ibrahim AS dan Nabi Ismail AS." },
+      "9-17": { title: "17 Ramadhan (Nuzulul Qur'an): Wahyu Pertama di Gua Hira", prophetNum: 25, desc: "Di bulan suci Ramadhan diturunkan seluruh kitab suci para nabi (Suhuf Ibrahim, Taurat Nabi Musa, Zabur Nabi Daud, Injil Nabi Isa), dan puncaknya turunnya wahyu pertama Al-Qur'an (Surah Al-'Alaq 1-5) kepada Nabi Muhammad SAW di Gua Hira pada 17 Ramadhan." },
+      "10-1": { title: "1 Syawal: Idul Fitri & Kelapangan Hati Memaafkan", prophetNum: 11, desc: "Pada 1 Syawal umat Islam merayakan kemenangan spiritual setelah berpuasa Ramadhan, meneladani sifat pemaaf Nabi Yusuf AS terhadap saudara-saudaranya dan akhlak mulia Nabi Muhammad SAW." },
+      "11-15": { title: "15 Dzulqa'dah: Munajat Nabi Musa AS di Bukit Sinai", prophetNum: 14, desc: "Bulan Dzulqa'dah adalah salah satu bulan haram yang dimuliakan sejak zaman Nabi Ibrahim AS. Pada bulan ini Nabi Musa AS bermunajat selama 40 malam di Bukit Sinai sebelum menerima Kitab Taurat." },
+      "12-9": { title: "9-10 Dzulhijjah: Hari Arafah & Pengorbanan Keluarga Nabi Ibrahim AS", prophetNum: 6, desc: "Pada 9 dan 10 Dzulhijjah diabadikan kisah monumental ketaatan Nabi Ibrahim AS, Siti Hajar, dan Nabi Ismail AS dalam syariat Haji dan Kurban, serta penyempurnaan syariat Islam saat Haji Wada' Nabi Muhammad SAW di Padang Arafah." }
+    };
+
+    const monthFallbackSummaries = [
+      { title: "Kemuliaan Bulan Muharram & Kemenangan Para Nabi", prophetNum: 3, desc: "Muharram adalah bulan pertama dalam kalender Islam dan termasuk bulan suci (Asyhurul Hurum). Di bulan ini kita mengenang kesabaran Nabi Nuh AS berdakwah selama 950 tahun hingga diselamatkan dari banjir besar serta kemenangan para nabi atas kezaliman." },
+      { title: "Bulan Safar: Tawakal & Prasangka Baik kepada Allah", prophetNum: 11, desc: "Di bulan Safar, umat Islam diajarkan meneladani tawakal Nabi Yusuf AS yang selalu berprasangka baik kepada Allah SWT saat berada di dasar sumur maupun di dalam penjara hingga Allah mengangkatnya menjadi pemimpin yang mulia." },
+      { title: "Bulan Rabiul Awal: Cahaya Kelahiran Rasulullah SAW", prophetNum: 25, desc: "Rabiul Awal adalah bulan penuh keberkahan atas kelahiran Nabi Muhammad SAW sebagai Khatamul Anbiya (penutup para nabi) yang membawa rahmat bagi seluruh alam semesta." },
+      { title: "Bulan Rabiul Akhir: Menjaga Kejujuran & Amanah", prophetNum: 13, desc: "Di bulan Rabiul Akhir, kita meneladani kejujuran Nabi Syu'aib AS dalam berdagang serta ketekunan Nabi Idris AS dalam menuntut ilmu pengetahuan dan beribadah." },
+      { title: "Bulan Jumadil Awal: Ketabahan dalam Ujian Hidup", prophetNum: 12, desc: "Bulan Jumadil Awal mengingatkan kita pada kesabaran luar biasa Nabi Ayyub AS dan Nabi Ya'qub AS saat menghadapi ujian berat dengan penuh dzikir dan doa." },
+      { title: "Bulan Jumadil Akhir: Keberanian Menegakkan Kebenaran", prophetNum: 14, desc: "Di bulan Jumadil Akhir, kita mengenang keberanian Nabi Musa AS dan Nabi Harun AS dalam menyampaikan risalah tauhid menghadapi penguasa zalim Fir'aun." },
+      { title: "Bulan Rajab: Bulan Mulia & Mukjizat Isra' Mi'raj", prophetNum: 25, desc: "Rajab merupakan salah satu bulan haram yang dimuliakan Allah SWT, tempat terjadinya peristiwa agung Isra' Mi'raj Nabi Muhammad SAW bertemu para nabi terdahulu di langit." },
+      { title: "Bulan Sya'ban: Bulan Diangkatnya Amal & Kiblat Ka'bah", prophetNum: 6, desc: "Di bulan Sya'ban arah kiblat umat Islam diarahkan menuju Ka'bah yang dibangun oleh Nabi Ibrahim AS dan Nabi Ismail AS di Makkah Al-Mukarramah." },
+      { title: "Bulan Ramadhan: Bulan Al-Qur'an & Kitab-Kitab Suci Para Nabi", prophetNum: 25, desc: "Ramadhan adalah bulan paling mulia tempat diturunkannya kitab-kitab suci kepada para nabi, termasuk Al-Qur'an Al-Karim kepada Nabi Muhammad SAW." },
+      { title: "Bulan Syawal: Peningkatan Amal & Akhlak Pemaaf", prophetNum: 11, desc: "Bulan Syawal menjadi momentum melanjutkan ketaatan pasca Ramadhan serta meneladani kelapangan hati Nabi Yusuf AS dalam memaafkan kesalahan sesama." },
+      { title: "Bulan Dzulqa'dah: Munajat Nabi Musa AS di Bukit Sinai", prophetNum: 14, desc: "Dzulqa'dah adalah bulan suci tempat Nabi Musa AS memenuhi panggilan Allah SWT di Bukit Sinai untuk menerima wahyu Kitab Taurat." },
+      { title: "Bulan Dzulhijjah: Syariat Haji & Pengorbanan Nabi Ibrahim AS", prophetNum: 8, desc: "Dzulhijjah adalah bulan ibadah Haji yang mengabadikan perjuangan suci Nabi Ibrahim AS, Siti Hajar, dan Nabi Ismail AS dalam membangun Ka'bah dan berkurban." }
+    ];
+
+    let todayHijri = { day: 1, monthIdx: 0, year: 1448 };
+    let viewHijri = { day: 1, monthIdx: 0, year: 1448 };
+    let selectedHijriDay = 1;
+
+    function detectCurrentHijriDate() {
+      try {
+        const now = new Date();
+        const parts = new Intl.DateTimeFormat('en-TN-u-ca-islamic-umalqura', {
+          day: 'numeric', month: 'numeric', year: 'numeric'
+        }).formatToParts(now);
+        const d = parseInt(parts.find(p => p.type === 'day').value);
+        const m = parseInt(parts.find(p => p.type === 'month').value) - 1;
+        const y = parseInt(parts.find(p => p.type === 'year').value);
+        if (!isNaN(d) && !isNaN(m) && !isNaN(y)) {
+          todayHijri = { day: d, monthIdx: m, year: y };
+          return;
+        }
+      } catch (e) {}
+      const now = new Date();
+      const jd = Math.floor((now.getTime() / 86400000) + 2440587.5);
+      let l = jd - 1948440 + 10632;
+      let n = Math.floor((l - 1) / 10631);
+      l = l - 10631 * n + 354;
+      let j = (Math.floor((10985 - l) / 5316)) * (Math.floor((50 * l) / 17719)) + (Math.floor(l / 5670)) * (Math.floor((43 * l) / 15238));
+      l = l - (Math.floor((30 - j) / 15)) * (Math.floor((17719 * j) / 50)) - (Math.floor(j / 16)) * (Math.floor((15238 * j) / 43)) + 29;
+      const m = Math.floor((24 * l) / 709);
+      const d = l - Math.floor((709 * m) / 24);
+      const y = 30 * n + j - 30;
+      todayHijri = { day: d, monthIdx: m - 1, year: y };
+    }
+
+    function initIslamicCalendar() {
+      detectCurrentHijriDate();
+      viewHijri = { ...todayHijri };
+      selectedHijriDay = todayHijri.day;
+      const headerPill = document.getElementById('header-hijri-pill');
+      if (headerPill) {
+        headerPill.textContent = `🌙 ${todayHijri.day} ${hijriMonths[todayHijri.monthIdx]} ${todayHijri.year} H`;
+      }
+      renderIslamicCalendarGrid();
+      renderHijriDayStory(selectedHijriDay);
+    }
+
+    function changeHijriMonth(dir) {
+      playUISound();
+      viewHijri.monthIdx += dir;
+      if (viewHijri.monthIdx > 11) { viewHijri.monthIdx = 0; viewHijri.year++; }
+      else if (viewHijri.monthIdx < 0) { viewHijri.monthIdx = 11; viewHijri.year--; }
+      selectedHijriDay = 1;
+      renderIslamicCalendarGrid();
+      renderHijriDayStory(selectedHijriDay);
+    }
+
+    function resetToTodayHijri() {
+      playUISound();
+      viewHijri = { ...todayHijri };
+      selectedHijriDay = todayHijri.day;
+      renderIslamicCalendarGrid();
+      renderHijriDayStory(selectedHijriDay);
+    }
+
+    function renderIslamicCalendarGrid() {
+      document.getElementById('cal-month-title').textContent = `${hijriMonths[viewHijri.monthIdx]} ${viewHijri.year} H`;
+      document.getElementById('cal-gregorian-sub').textContent = `Kalender Hijriah Berjalan (Bulan ke-${viewHijri.monthIdx + 1})`;
+
+      const totalDays = (viewHijri.monthIdx % 2 === 0 || viewHijri.monthIdx === 11) ? 30 : 29;
+      const grid = document.getElementById('cal-days-grid');
+      let html = '';
+
+      for (let d = 1; d <= totalDays; d++) {
+        const isToday = (d === todayHijri.day && viewHijri.monthIdx === todayHijri.monthIdx && viewHijri.year === todayHijri.year);
+        const isSelected = (d === selectedHijriDay);
+        const key = `${viewHijri.monthIdx + 1}-${d}`;
+        const hasEvent = hijriProphetEvents[key] !== undefined;
+
+        html += `
+          <div class="cal-day-cell ${isToday ? 'today' : ''} ${isSelected && !isToday ? 'selected' : ''}" onclick="selectHijriDay(${d})">
+            <span class="cal-day-num">${d}</span>
+            ${hasEvent ? '<div class="cal-event-dot" title="Peristiwa Bersejarah Nabi"></div>' : ''}
+          </div>
+        `;
+      }
+      grid.innerHTML = html;
+    }
+
+    function selectHijriDay(d) {
+      playUISound();
+      selectedHijriDay = d;
+      renderIslamicCalendarGrid();
+      renderHijriDayStory(d);
+    }
+
+    function renderHijriDayStory(d) {
+      const mNum = viewHijri.monthIdx + 1;
+      const key = `${mNum}-${d}`;
+      const eventObj = hijriProphetEvents[key];
+      const fallback = monthFallbackSummaries[viewHijri.monthIdx];
+
+      document.getElementById('selected-hijri-badge').textContent = `📅 ${d} ${hijriMonths[viewHijri.monthIdx]} ${viewHijri.year} H`;
+
+      if (eventObj) {
+        document.getElementById('cal-event-category').textContent = '⭐ Peristiwa Utama 25 Nabi';
+        document.getElementById('cal-event-title').textContent = eventObj.title;
+        document.getElementById('cal-event-desc').textContent = eventObj.desc;
+        document.getElementById('cal-related-prophet-btn').innerHTML = `
+          <button type="button" class="btn-primary" onclick="openProphet(${eventObj.prophetNum})">📖 Baca Kisah Lengkap Nabi Terkait →</button>
+        `;
+      } else {
+        document.getElementById('cal-event-category').textContent = '📖 Rangkuman Sirah & Keteladanan';
+        document.getElementById('cal-event-title').textContent = `${fallback.title} (Hari ke-${d})`;
+        document.getElementById('cal-event-desc').textContent = `${fallback.desc} Pada tanggal ${d} ${hijriMonths[viewHijri.monthIdx]} ini, mari perbanyak amal shalih, dzikir, serta meneladani akhlak mulia para nabi dan rasul Allah SWT.`;
+        document.getElementById('cal-related-prophet-btn').innerHTML = `
+          <button type="button" class="btn-ghost" onclick="openSection('nabi')">📚 Buka Ensiklopedia 25 Nabi</button>
+        `;
+      }
+    }
+
+    /* ================= FULL DATA 25 NABI (KISAH LENGKAP & UTUH) ================= */
+    const prophetsData = [
+      {
+        num: 1, name: "Nabi Adam AS", title: "Manusia Pertama & Khalifah di Bumi",
+        story: [
+          "Nabi Adam AS adalah manusia pertama yang diciptakan oleh Allah SWT dari saripati tanah liat yang dibentuk dengan sebaik-baik bentuk, lalu ditiupkan ruh ke dalamnya. Allah SWT mengajarkan kepada Nabi Adam nama-nama seluruh benda di alam semesta sebagai bekal ilmu pengetahuan dalam menjalankan amanah kepemimpinan di muka bumi.",
+          "Ketika Allah memerintahkan para malaikat dan iblis untuk bersujud memberi hormat atas penciptaan Nabi Adam, seluruh malaikat segera tunduk patuh. Namun, iblis menolak dengan penuh kesombongan karena merasa dirinya tercipta dari api yang dianggap lebih mulia daripada tanah.",
+          "Allah menempatkan Nabi Adam bersama pendampingnya, Siti Hawa, di dalam surga yang penuh kenikmatan. Keduanya dibolehkan menikmati segala isi surga kecuali mendekati satu pohon terlarang. Iblis datang membisikkan tipu daya hingga keduanya memakan buah tersebut, namun mereka segera bertaubat dengan penuh penyesalan hingga Allah mengampuni dan menurunkan mereka ke bumi sebagai khalifah."
+        ],
+        quiz: [
+          { q: "From what material did Allah SWT create Prophet Adam AS?", opts: ["Light", "Clay", "Fire", "Rainwater"], ans: 1 },
+          { q: "Who refused to bow in respect to Prophet Adam AS?", opts: ["Angel Jibril", "Angel Mikail", "Iblis", "Muslim Jin"], ans: 2 },
+          { q: "What was the name of Prophet Adam's wife?", opts: ["Siti Hajar", "Siti Sarah", "Siti Hawa", "Siti Asiyah"], ans: 2 },
+          { q: "What did Prophet Adam AS do after realizing his mistake?", opts: ["Blamed the angels", "Immediately repented and sought Allah's forgiveness", "Hid forever", "Gave up"], ans: 1 },
+          { q: "What was Prophet Adam's primary task upon descending to Earth?", opts: ["To act as a caliph and prosper the earth with obedience", "To build a tall tower", "To rule the seas", "To fight other creatures"], ans: 0 }
+        ]
+      },
+      {
+        num: 2, name: "Nabi Idris AS", title: "Nabi Pertama yang Pandai Menulis & Menjahit",
+        story: [
+          "Nabi Idris AS adalah keturunan keenam dari Nabi Adam AS yang tumbuh menjadi sosok sangat cerdas, tekun beribadah, dan gemar mendalami ilmu pengetahuan. Beliau dikenal luas sebagai manusia pertama yang pandai menulis menggunakan pena serta menjahit pakaian yang rapi.",
+          "Selain menguasai ilmu perbintangan dan berhitung, Nabi Idris AS gigih berdakwah kepada keturunan Qabil yang mulai menyimpang dari ajaran tauhid agar kembali bertakwa kepada Allah SWT. Karena kemuliaan ilmu dan ibadahnya, Allah mengangkat beliau ke tempat yang tinggi dan mulia."
+        ],
+        quiz: [
+          { q: "Nabi Idris AS dikenal sebagai manusia pertama yang pandai dalam hal apa?", opts: ["Membuat kapal besar", "Menulis dengan pena dan menjahit pakaian", "Melunakkan besi", "Menafsirkan mimpi"], ans: 1 },
+          { q: "Ilmu pengetahuan apa yang dikuasai Nabi Idris AS?", opts: ["Ilmu perbintangan dan berhitung", "Ilmu sihir", "Ilmu pelayaran", "Ilmu pertambangan"], ans: 0 },
+          { q: "Bagaimana sifat Nabi Idris AS dalam beribadah?", opts: ["Jarang beribadah", "Sangat tekun beribadah dan menuntut ilmu", "Hanya beribadah di malam hari", "Beribadah saat senggang"], ans: 1 },
+          { q: "Kepada siapa Nabi Idris AS diutus untuk berdakwah?", opts: ["Kaum 'Ad", "Keturunan Qabil yang menyimpang", "Kaum Tsamud", "Penduduk Madyan"], ans: 1 },
+          { q: "Bagaimana kedudukan Nabi Idris AS di sisi Allah SWT?", opts: ["Diangkat ke tempat yang tinggi dan mulia", "Diberi kerajaan dunia", "Diturunkan ke dasar laut", "Menjadi raja Mesir"], ans: 0 }
+        ]
+      },
+      {
+        num: 3, name: "Nabi Nuh AS", title: "Kesabaran 950 Tahun & Bahtera Penyelamat",
+        story: [
+          "Nabi Nuh AS berdakwah selama 950 tahun dengan penuh kesabaran kepada kaumnya yang menyembah berhala. Meskipun sering diejek dan diancam, beliau tetap mengajak mereka kembali menyembah Allah SWT.",
+          "Atas perintah Allah, Nabi Nuh membuat bahtera raksasa di atas bukit. Ketika banjir bandang melanda seluruh negeri, orang-orang beriman dan sepasang dari setiap jenis hewan diselamatkan di atas kapal hingga air surut di Gunung Judi."
+        ],
+        quiz: [
+          { q: "Berapa lama Nabi Nuh AS berdakwah kepada kaumnya?", opts: ["100 tahun", "500 tahun", "950 tahun", "40 tahun"], ans: 2 },
+          { q: "Apa perintah Allah kepada Nabi Nuh AS sebelum terjadinya banjir besar?", opts: ["Membelah laut", "Membuat bahtera (kapal) besar di bukit", "Membuat istana kaca", "Memindahkan gunung"], ans: 1 },
+          { q: "Siapakah putra Nabi Nuh AS yang menolak naik ke kapal dan ikut tenggelam?", opts: ["Sam", "Ham", "Kan'an", "Yafits"], ans: 2 },
+          { q: "Apa saja yang dibawa naik ke dalam bahtera Nabi Nuh AS?", opts: ["Harta emas", "Orang beriman dan sepasang dari tiap jenis hewan", "Patung berhala", "Pasukan perang"], ans: 1 },
+          { q: "Pelajaran utama dari kisah Nabi Nuh AS adalah...", opts: ["Kesabaran luar biasa dalam berdakwah dan ketaatan mutlak", "Kekayaan membawa kebahagiaan", "Kepandaian berdagang", "Kekuatan fisik"], ans: 0 }
+        ]
+      },
+      {
+        num: 4, name: "Nabi Hud AS", title: "Utusan untuk Kaum 'Ad yang Sombong",
+        story: [
+          "Nabi Hud AS diutus kepada Kaum 'Ad di wilayah Ahqaf yang terkenal bertubuh kekar, kuat, dan pandai membangun istana megah. Namun kekayaan membuat mereka sombong dan menyembah berhala.",
+          "Karena menolak dakwah Nabi Hud, Allah menimpakan kemarau panjang diikuti angin topan sangat dingin selama tujuh malam delapan hari yang membinasakan kaum yang angkuh tersebut."
+        ],
+        quiz: [
+          { q: "Kepada kaum siapakah Nabi Hud AS diutus?", opts: ["Kaum Tsamud", "Kaum 'Ad", "Kaum Madyan", "Bani Israil"], ans: 1 },
+          { q: "Apa kelebihan fisik yang dibanggakan oleh Kaum 'Ad?", opts: ["Tubuh yang sangat tinggi, kekar, dan kuat", "Kemampuan terbang", "Kecerdasan sihir", "Kekebalan terhadap api"], ans: 0 },
+          { q: "Bagaimana sikap Kaum 'Ad saat dinasihati oleh Nabi Hud AS?", opts: ["Menerima dengan baik", "Menolak dengan sombong dan membangkang", "Masuk Islam", "Berpindah tempat"], ans: 1 },
+          { q: "Azab apa yang ditimpakan Allah kepada Kaum 'Ad?", opts: ["Banjir bandang", "Angin topan dahsyat yang sangat dingin selama 7 hari 8 malam", "Hujan batu", "Gempa bumi"], ans: 1 },
+          { q: "Apa pelajaran dari kisah Nabi Hud AS?", opts: ["Kekuatan dan kesombongan dunia tidak mampu menolak azab Allah", "Kekayaan adalah segalanya", "Harus rajin membangun gedung", "Menjauhi keramaian"], ans: 0 }
+        ]
+      },
+      {
+        num: 5, name: "Nabi Saleh AS", title: "Mukjizat Unta Betina Kaum Tsamud",
+        story: [
+          "Nabi Saleh AS diutus kepada Kaum Tsamud di Al-Hijr yang ahli memahat gunung batu menjadi rumah mewah. Kaumnya menantang Nabi Saleh mengeluarkan unta betina dari batu karang sebagai bukti kenabian.",
+          "Dengan izin Allah unta tersebut keluar, namun orang-orang kafir justru menyembelihnya sehingga mereka diazab dengan suara petir menggelegar dan gempa bumi dahsyat."
+        ],
+        quiz: [
+          { q: "Di manakah pusat peradaban Kaum Tsamud tempat Nabi Saleh AS diutus?", opts: ["Babilonia", "Al-Hijr (Madain Shalih)", "Mesir Kuno", "Negeri Sodom"], ans: 1 },
+          { q: "Apa keahlian utama yang dimiliki oleh Kaum Tsamud?", opts: ["Memahat gunung batu menjadi rumah dan istana", "Membuat kapal layar", "Menenun kain sutra", "Membuat senjata besi"], ans: 0 },
+          { q: "Mukjizat apakah yang diminta oleh Kaum Tsamud kepada Nabi Saleh AS?", opts: ["Tongkat menjadi ular", "Seekor unta betina yang keluar dari batu karang", "Menghidupkan orang mati", "Membelah lautan"], ans: 1 },
+          { q: "Apa yang dilakukan oleh orang-orang kafir Tsamud terhadap unta mukjizat tersebut?", opts: ["Merawatnya dengan baik", "Menyembelihnya", "Menjualnya ke negeri lain", "Memberinya makan emas"], ans: 1 },
+          { q: "Azab apa yang mengakhiri riwayat Kaum Tsamud yang durhaka?", opts: ["Suara petir menggelegar dan gempa bumi dahsyat", "Banjir bandang", "Wabah penyakit", "Tenggelam di laut"], ans: 0 }
+        ]
+      },
+      {
+        num: 6, name: "Nabi Ibrahim AS", title: "Khalilullah (Kekasih Allah) & Bapak Para Nabi",
+        story: [
+          "Nabi Ibrahim AS lahir di Babilonia di tengah masyarakat penyembah berhala. Menggunakan akal sehatnya, beliau menolak menyembah patung dan menghancurkan berhala di kuil utama Raja Namrud.",
+          "Saat dihukum bakar hidup-hidup oleh Raja Namrud, Allah menjadikan api tersebut dingin dan menyelamatkan beliau. Bersama putranya Ismail, beliau kemudian meninggikan pondasi Ka'bah di Makkah."
+        ],
+        quiz: [
+          { q: "Apa gelar mulia yang diberikan kepada Nabi Ibrahim AS?", opts: ["Kalimullah", "Khalilullah (Kekasih Allah)", "Ruhullah", "Habibullah"], ans: 1 },
+          { q: "Siapakah nama ayah Nabi Ibrahim AS yang bekerja sebagai pembuat berhala?", opts: ["Azar", "Terah", "Kanan", "Tarikh"], ans: 0 },
+          { q: "Mukjizat apa yang dialami Nabi Ibrahim saat dihukum bakar oleh Raja Namrud?", opts: ["Api padam seketika", "Api berubah menjadi dingin dan menyelamatkannya", "Beliau terbang ke langit", "Api berubah menjadi air"], ans: 1 },
+          { q: "Bangunan suci manakah yang dibangun oleh Nabi Ibrahim bersama putranya Ismail?", opts: ["Baitul Maqdis", "Ka'bah (Baitullah) di Makkah", "Piramida Mesir", "Menara Babel"], ans: 1 },
+          { q: "Pelajaran terbesar dari ketauhidan Nabi Ibrahim AS adalah...", opts: ["Keberanian menegakkan kebenaran tauhid meski menghadapi penguasa zalim", "Kepandaian berdagang", "Kekuatan fisik", "Kekayaan harta"], ans: 0 }
+        ]
+      },
+      {
+        num: 7, name: "Nabi Luth AS", title: "Penegak Moral di Negeri Sodom",
+        story: [
+          "Nabi Luth AS diutus kepada penduduk negeri Sodom yang tenggelam dalam penyimpangan moral menyalahi fitrah. Setelah memperingatkan kaumnya dengan sabar, malaikat datang menyelamatkan Nabi Luth dan keluarganya di malam hari sebelum negeri Sodom dibalikkan dan dihujani batu terbakar."
+        ],
+        quiz: [
+          { q: "Di negeri manakah Nabi Luth AS diutus berdakwah?", opts: ["Mesir", "Sodom", "Babilonia", "Madyan"], ans: 1 },
+          { q: "Apa keburukan moral utama yang dilakukan oleh penduduk Sodom?", opts: ["Berbuat curang takaran", "Perilaku penyimpangan seksual menyalahi fitrah dan merampok", "Menyembah matahari", "Membunuh anak kecil"], ans: 1 },
+          { q: "Bagaimana cara para malaikat memperingatkan Nabi Luth sebelum azab turun?", opts: ["Datang bertamu ke rumah Nabi Luth berwujud pemuda tampan", "Melalui mimpi", "Lewat burung gagak", "Lewat petir di siang hari"], ans: 0 },
+          { q: "Kapan waktu Nabi Luth dan keluarganya diperintahkan meninggalkan kota Sodom?", opts: ["Tengah hari", "Malam hari menjelang subuh", "Sore hari", "Pagi hari"], ans: 1 },
+          { q: "Azab apa yang menimpa negeri Sodom yang durhaka?", opts: ["Negeri dibalikkan dan dihujani batu terbakar", "Tenggelam di laut", "Terbakar matahari", "Diserang wabah penyakit"], ans: 0 }
+        ]
+      },
+      {
+        num: 8, name: "Nabi Ismail AS", title: "Keikhlasan Agung & Penemu Sumur Zamzam",
+        story: [
+          "Nabi Ismail AS ditempatkan bersama ibunya Siti Hajar di lembah Makkah yang tandus. Atas ikhtiar Siti Hajar berlari antara Shafa dan Marwah, Allah memancarkan air Sumur Zamzam. Ismail juga menunjukkan keikhlasan agung saat siap menjalankan perintah penyembelihan yang kemudian diganti domba besar oleh Allah."
+        ],
+        quiz: [
+          { q: "Siapakah ibu kandung dari Nabi Ismail AS?", opts: ["Siti Hawa", "Siti Sarah", "Siti Hajar", "Siti Asiyah"], ans: 2 },
+          { q: "Sumber air suci apakah yang terpancar di kaki Nabi Ismail kecil di Makkah?", opts: ["Sumur Zamzam", "Mata air Kautsar", "Mata air Salsabil", "Sumur Madyan"], ans: 0 },
+          { q: "Peristiwa lari-lari kecil antara bukit Shafa dan Marwah yang dilakukan Siti Hajar diabadikan dalam ibadah...", opts: ["Thawaf", "Sa'i", "Wukuf", "Tahallul"], ans: 1 },
+          { q: "Bagaimana sikap Nabi Ismail saat diberitahu mimpi ayahnya untuk menyembelihnya?", opts: ["Menolak dan melarikan diri", "Menerima dengan ikhlas dan sabar", "Marah kepada ayahnya", "Meminta tebusan harta"], ans: 1 },
+          { q: "Apa yang menjadi pengganti saat Nabi Ismail hendak disembelih?", opts: ["Seekor unta betina", "Seekor domba yang besar", "Batang pohon surga", "Emas murni"], ans: 1 }
+        ]
+      },
+      {
+        num: 9, name: "Nabi Ishaq AS", title: "Putra Kedua Nabi Ibrahim yang Penuh Berkah",
+        story: [
+          "Nabi Ishaq AS lahir di masa tua Nabi Ibrahim dan Siti Sarah sebagai anugerah penuh berkah. Beliau menetap di Kan'an (Palestina) melanjutkan dakwah tauhid dengan penuh kebijaksanaan dan menjadi leluhur para nabi Bani Israil."
+        ],
+        quiz: [
+          { q: "Siapakah ibu kandung dari Nabi Ishaq AS?", opts: ["Siti Hajar", "Siti Sarah", "Siti Hawa", "Siti Zulaikha"], ans: 1 },
+          { q: "Mengapa kelahiran Nabi Ishaq dianggap sebagai mukjizat?", opts: ["Lahir di atas awan", "Lahir saat usia kedua orang tuanya sudah sangat tua dan renta", "Lahir langsung bisa berbicara", "Lahir membawa kitab suci"], ans: 1 },
+          { q: "Di wilayah manakah Nabi Ishaq AS menetap dan berdakwah?", opts: ["Mesir", "Kan'an (Palestina)", "Babilonia", "Makkah"], ans: 1 },
+          { q: "Sifat utama apa yang menonjol pada diri Nabi Ishaq AS?", opts: ["Santun, bijaksana, dan taat beribadah", "Suka berperang", "Sangat kaya raya", "Suka merantau"], ans: 0 },
+          { q: "Keturunan nabi besar manakah yang lahir dari garis nasab Nabi Ishaq AS?", opts: ["Para nabi Bani Israil", "Para raja Persia", "Suku Quraisy", "Kaum 'Ad"], ans: 0 }
+        ]
+      },
+      {
+        num: 10, name: "Nabi Ya'qub AS", title: "Kesabaran Indah (Shabrun Jamil) Ayah Nabi Yusuf",
+        story: [
+          "Nabi Ya'qub AS yang bergelar Israil dikaruniai 12 anak lelaki. Saat berpisah lama dengan putranya Nabi Yusuf AS, beliau mengamalkan kesabaran indah (Shabrun Jamil) tanpa pernah berputus asa hingga akhirnya dipertemukan kembali dengan penuh kebahagiaan di Mesir."
+        ],
+        quiz: [
+          { q: "Siapakah ayah kandung dari Nabi Ya'qub AS?", opts: ["Nabi Ibrahim", "Nabi Ishaq", "Nabi Ismail", "Nabi Luth"], ans: 1 },
+          { q: "Gelar lain apakah yang disematkan kepada Nabi Ya'qub AS?", opts: ["Israil", "Khalilullah", "Kalimullah", "Al-Amin"], ans: 0 },
+          { q: "Sikap apa yang ditunjukkan Nabi Ya'qub saat kehilangan Nabi Yusuf?", opts: ["Marah dan mengutuk anak-anaknya", "Bersabar dengan kesabaran yang indah (Shabrun Jamil)", "Putus asa dan bunuh diri", "Melarikan diri ke hutan"], ans: 1 },
+          { q: "Berapa jumlah anak lelaki yang dimiliki Nabi Ya'qub AS?", opts: ["5 orang", "12 orang", "7 orang", "10 orang"], ans: 1 },
+          { q: "Bagaimana akhir kisah penantian Nabi Ya'qub terhadap Nabi Yusuf?", opts: ["Beliau wafat sebelum bertemu", "Beliau dipertemukan kembali dengan Yusuf di Mesir", "Yusuf tidak pernah kembali", "Mereka bertemu di Makkah"], ans: 1 }
+        ]
+      },
+      {
+        num: 11, name: "Nabi Yusuf AS", title: "Ketampanan Akhlak, Penafsir Mimpi & Pemaaf",
+        story: [
+          "Nabi Yusuf AS melalui ujian berat dibuang ke sumur oleh saudara-saudaranya dan dipenjara akibat fitnah di Mesir. Berkat kepandaiannya menafsirkan mimpi Raja Mesir mengenai masa paceklik, beliau diangkat menjadi bendahara negara dan memaafkan saudara-saudaranya dengan lapang dada."
+        ],
+        quiz: [
+          { q: "Mukjizat istimewa apa yang dianugerahkan Allah kepada Nabi Yusuf AS?", opts: ["Membelah laut", "Menafsirkan mimpi dengan akurat", "Melunakkan besi", "Menguasai angin"], ans: 1 },
+          { q: "Apa yang dialami Nabi Yusuf sebelum diangkat menjadi menteri di Mesir?", opts: ["Dibuang ke sumur dan dipenjara secara zalim", "Menjadi raja di Babilonia", "Tinggal di istana Firaun", "Menjelajah samudra"], ans: 0 },
+          { q: "Mimpi apakah yang dialami Raja Mesir yang ditakwilkan oleh Nabi Yusuf?", opts: ["Tujuh sapi gemuk dimakan tujuh sapi kurus dan tujuh bulir gandum", "Gunung meletus", "Bulan terbelah", "Hujan api"], ans: 0 },
+          { q: "Jabatan apa yang diberikan Raja Mesir kepada Nabi Yusuf AS?", opts: ["Panglima perang", "Bendahara negara (Menteri Keuangan/Pangan)", "Hakim agung", "Perdana menteri istana"], ans: 1 },
+          { q: "Bagaimana sikap Nabi Yusuf kepada saudara-saudaranya yang dulu mendzaliminya?", opts: ["Membalas dendam", "Memaafkan dengan tulus dan berbuat baik", "Mengusir mereka dari Mesir", "Memenjarakan mereka"], ans: 1 }
+        ]
+      },
+      {
+        num: 12, name: "Nabi Ayyub AS", title: "Simbol Kesabaran Tertinggi Saat Diuji",
+        story: [
+          "Nabi Ayyub AS diuji dengan hilangnya seluruh kekayaan, wafatnya anak-anak, dan penyakit kulit berat bertahun-tahun. Didampingi istrinya yang setia, beliau tetap berdzikir tanpa mengeluh hingga Allah memerintahkan beliau menghentakkan kaki dan memancarkan air penyembuh."
+        ],
+        quiz: [
+          { q: "Ujian berat apa yang dialami oleh Nabi Ayyub AS?", opts: ["Kehilangan harta, wafat anak-anak, dan penyakit kulit parah", "Diasingkan ke pulau terpencil", "Dipenjara oleh raja zalim", "Kehilangan kemampuan berbicara"], ans: 0 },
+          { q: "Siapakah anggota keluarga yang tetap setia merawat Nabi Ayyub selama sakit?", opts: ["Istrinya (Rahmah)", "Saudara kandungnya", "Anak sulungnya", "Tetangga dekatnya"], ans: 0 },
+          { q: "Bagaimana sikap Nabi Ayyub AS saat menghadapi ujian bertubi-tubi?", opts: ["Marah kepada takdir", "Sabar luar biasa tanpa mengeluh dan terus berdzikir", "Meminta bantuan dukun", "Putus asa"], ans: 1 },
+          { q: "Bagaimana cara Allah menyembuhkan penyakit Nabi Ayyub AS?", opts: ["Meminum ramuan obat", "Menghentakkan kaki ke tanah hingga memancar air sejuk", "Berdoa di gua", "Disiram air hujan"], ans: 1 },
+          { q: "Apa balasan yang diberikan Allah setelah kesabaran Nabi Ayyub teruji?", opts: ["Hartanya dikembalikan berlipat ganda dan diberi kesehatan", "Dijadikan raja dunia", "Dinaikkan ke langit", "Diberi umur panjang abadi"], ans: 0 }
+        ]
+      },
+      {
+        num: 13, name: "Nabi Syu'aib AS", title: "Juru Bicara Para Nabi & Kejujuran Niaga",
+        story: [
+          "Nabi Syu'aib AS berdakwah kepada penduduk Madyan agar berlaku jujur dalam menakar dan menimbang barang dagangan. Karena mereka tetap sombong dan curang, Allah menimpakan hawa panas terik diikuti gempa bumi dan suara petir yang membinasakan."
+        ],
+        quiz: [
+          { q: "Kepada kaum manakah Nabi Syu'aib AS diutus berdakwah?", opts: ["Penduduk Madyan dan Aikah", "Kaum 'Ad", "Kaum Tsamud", "Bani Israil"], ans: 0 },
+          { q: "Kejahatan ekonomi apa yang sering dilakukan oleh penduduk Madyan?", opts: ["Mencuri emas istana", "Curang dalam takaran dan timbangan", "Menimbun makanan pokok", "Memalsukan uang dinar"], ans: 1 },
+          { q: "Apa julukan yang diberikan kepada Nabi Syu'aib AS karena kefasihannya?", opts: ["Khatibul Anbiya (Juru Bicara Para Nabi)", "Al-Amin", "Kalimullah", "As-Siddiq"], ans: 0 },
+          { q: "Azab apa yang membinasakan penduduk Madyan yang membangkang?", opts: ["Hawa panas terik dilanjutkan gempa bumi dan suara petir", "Banjir bandang", "Tenggelam di laut", "Wabah penyakit"], ans: 0 },
+          { q: "Pelajaran penting apa dari dakwah Nabi Syu'aib AS?", opts: ["Pentingnya kejujuran dan keadilan dalam berdagang serta bermuamalah", "Pentingnya kekuatan militer", "Harus menjadi kaya raya", "Menjauhi perdagangan"], ans: 0 }
+        ]
+      },
+      {
+        num: 14, name: "Nabi Musa AS", title: "Kalimullah & Pembebas Bani Israil dari Fir'aun",
+        story: [
+          "Nabi Musa AS selamat dari kekejaman Fir'aun sejak bayi dan dibesarkan di istana. Setelah menerima wahyu di Bukit Sinai, beliau menghadapi Fir'aun dengan mukjizat tongkat menjadi ular serta membelah Laut Merah untuk menyelamatkan Bani Israil."
+        ],
+        quiz: [
+          { q: "Gelar apakah yang disematkan kepada Nabi Musa AS karena berbicara langsung dengan Allah?", opts: ["Khalilullah", "Kalimullah", "Ruhullah", "Abul Anbiya"], ans: 1 },
+          { q: "Siapakah raja zalim yang dihadapi oleh Nabi Musa AS di Mesir?", opts: ["Namrud", "Fir'aun", "Abrahah", "Qarun"], ans: 1 },
+          { q: "Mukjizat utama apakah yang dimiliki Nabi Musa untuk menghadapi para penyihir istana?", opts: ["Tongkat yang berubah menjadi ular", "Mampu terbang", "Menghidupkan orang mati", "Menembus dinding"], ans: 0 },
+          { q: "Bagaimana cara Nabi Musa menyelamatkan Bani Israil dari kejaran tentara Fir'aun?", opts: ["Membangun benteng", "Membelah Laut Merah dengan tongkat", "Bersembunyi di gua", "Terbang melintasi gurun"], ans: 1 },
+          { q: "Kitab suci apakah yang diturunkan kepada Nabi Musa AS di Bukit Sinai?", opts: ["Kitab Injil", "Kitab Taurat", "Kitab Zabur", "Suhuf Ibrahim"], ans: 1 }
+        ]
+      },
+      {
+        num: 15, name: "Nabi Harun AS", title: "Pendamping Setia Dakwah Nabi Musa AS",
+        story: [
+          "Nabi Harun AS adalah kakak kandung Nabi Musa yang sangat fasih berbicara. Beliau setia mendampingi perjuangan Nabi Musa menghadapi Fir'aun serta menjaga ketauhidan Bani Israil dari hasutan Samiri."
+        ],
+        quiz: [
+          { q: "Apa hubungan keluarga antara Nabi Musa AS dan Nabi Harun AS?", opts: ["Ayah dan anak", "Kakak dan adik kandung", "Paman dan keponakan", "Sahabat karib"], ans: 1 },
+          { q: "Kelebihan apa yang dimiliki Nabi Harun sehingga diminta Nabi Musa mendampinginya?", opts: ["Kekuatan fisik yang besar", "Kefasihan dan keahlian berbicara", "Kekayaan harta melimpah", "Kemampuan terbang"], ans: 1 },
+          { q: "Siapakah yang menghasut sebagian Bani Israil menyembah patung anak sapi saat Nabi Musa di bukit?", opts: ["Samiri", "Fir'aun", "Haman", "Karat"], ans: 0 },
+          { q: "Bagaimana sikap Nabi Harun saat melihat kaumnya menyembah patung anak sapi?", opts: ["Ikut menyembah", "Mengingatkan dan melarang mereka dengan keras", "Diam saja", "Melarikan diri"], ans: 1 },
+          { q: "Di mana Nabi Harun mendampingi perjuangan Nabi Musa AS?", opts: ["Di istana Fir'aun dan memimpin Bani Israil", "Di Makkah", "Di Yaman", "Di Babilonia"], ans: 0 }
+        ]
+      },
+      {
+        num: 16, name: "Nabi Zulkifli AS", title: "Pemimpin yang Amanah & Mampu Menahan Amarah",
+        story: [
+          "Nabi Zulkifli AS adalah pemimpin bijaksana yang menepati janji berpuasa di siang hari, shalat di malam hari, dan tidak pernah marah meski terus digoda kesabarannya dalam memimpin umat."
+        ],
+        quiz: [
+          { q: "Siapakah ayah dari Nabi Zulkifli AS menurut riwayat sejarah?", opts: ["Nabi Ibrahim", "Nabi Ayyub AS", "Nabi Musa", "Nabi Daud"], ans: 1 },
+          { q: "Apa makna di balik gelar Zulkifli yang diberikan kepada beliau?", opts: ["Pemilik kesanggupan dan kesetiaan memegang amanah", "Raja laut", "Panglima perang", "Ahli astronomi"], ans: 0 },
+          { q: "Apa syarat utama yang disanggupi Nabi Zulkifli saat diangkat menjadi pemimpin?", opts: ["Puasa siang hari, tahajud malam, dan tidak pernah marah", "Menaklukkan kerajaan tetangga", "Membangun istana emas", "Berkeliling dunia"], ans: 0 },
+          { q: "Siapakah yang mencoba menggoda kesabaran Nabi Zulkifli dengan menyamar sebagai rakyat?", opts: ["Iblis", "Fir'aun", "Tentara musuh", "Saudaranya sendiri"], ans: 0 },
+          { q: "Sifat mulia apa yang paling menonjol pada diri Nabi Zulkifli AS?", opts: ["Kemampuan menahan amarah dan menepati janji", "Kekayaan harta", "Kecerdasan sihir", "Keahlian berdagang"], ans: 0 }
+        ]
+      },
+      {
+        num: 17, name: "Nabi Daud AS", title: "Raja yang Adil, Suara Merdu & Pelunak Besi",
+        story: [
+          "Nabi Daud AS mengalahkan raksasa Jalut dan menjadi raja yang adil. Allah menganugerahkan Kitab Zabur, suara merdu yang membuat burung dan gunung ikut bertasbih, serta kemampuan melunakkan besi dengan tangan."
+        ],
+        quiz: [
+          { q: "Kitab suci apakah yang diturunkan kepada Nabi Daud AS?", opts: ["Taurat", "Zabur", "Injil", "Al-Qur'an"], ans: 1 },
+          { q: "Raksasa siapakah yang berhasil dikalahkan oleh Nabi Daud di masa mudanya?", opts: ["Jalut (Goliath)", "Fir'aun", "Namrud", "Samiri"], ans: 0 },
+          { q: "Mukjizat apa yang dianugerahkan Allah pada suara Nabi Daud AS?", opts: ["Suara yang dapat memecahkan kaca", "Suara sangat merdu hingga gunung dan burung ikut bertasbih", "Dapat menirukan semua suara binatang", "Suara yang terdengar sampai jarak 10 km"], ans: 1 },
+          { q: "Mukjizat pertukangan apa yang dikuasai oleh Nabi Daud AS?", opts: ["Melunakkan besi dengan tangan kosong untuk membuat baju zirah", "Membuat kayu terapung", "Membuat kaca tembus pandang", "Membuat emas batangan"], ans: 0 },
+          { q: "Bagaimana bentuk puasa sunnah yang dicontohkan oleh Nabi Daud AS?", opts: ["Puasa Senin Kamis", "Puasa Daud (sehari puasa, sehari berbuka)", "Puasa sebulan penuh", "Puasa di akhir bulan"], ans: 1 }
+        ]
+      },
+      {
+        num: 18, name: "Nabi Sulaiman AS", title: "Raja Segala Makhluk yang Rendah Hati",
+        story: [
+          "Nabi Sulaiman AS mewarisi kerajaan ayahnya Nabi Daud dengan mukjizat memahami bahasa binatang, menundukkan angin serta jin, dan berhasil mengajak Ratu Balqis dari negeri Saba' beriman kepada Allah SWT."
+        ],
+        quiz: [
+          { q: "Siapakah ayah kandung dari Nabi Sulaiman AS?", opts: ["Nabi Ibrahim", "Nabi Daud AS", "Nabi Musa", "Nabi Zakaria"], ans: 1 },
+          { q: "Mukjizat agung apa yang diberikan Allah kepada Nabi Sulaiman AS?", opts: ["Memahami bahasa binatang dan menundukkan angin serta jin", "Membelah lautan", "Menghidupkan orang mati", "Mengubah debu jadi emas"], ans: 0 },
+          { q: "Ratu dari kerajaan manakah yang diislamkan oleh Nabi Sulaiman AS?", opts: ["Ratu Balqis dari negeri Saba'", "Ratu Cleopatra dari Mesir", "Ratu Zulaikha", "Ratu Sheba"], ans: 0 },
+          { q: "Burung apakah yang menjadi kurir pembawa surat Nabi Sulaiman kepada Ratu Balqis?", opts: ["Burung merpati", "Burung Hud-hud", "Burung garuda", "Burung elang"], ans: 1 },
+          { q: "Sikap utama Nabi Sulaiman di tengah kekuasaan kerajaannya yang megah adalah...", opts: ["Sombong dan sewenang-wenang", "Sangat rendah hati dan senantiasa bersyukur kepada Allah", "Melupakan ibadah", "Menutup diri dari rakyat"], ans: 1 }
+        ]
+      },
+      {
+        num: 19, name: "Nabi Ilyas AS", title: "Penentang Penyembahan Berhala Ba'al",
+        story: [
+          "Nabi Ilyas AS berdakwah di Ba'labak menyeru kaumnya meninggalkan penyembahan berhala Ba'al. Akibat pembangkangan mereka, Allah menurunkan kemarau panjang yang mengeringkan sumur dan ladang sebelum sebagian dari mereka bertaubat."
+        ],
+        quiz: [
+          { q: "Di kota manakah Nabi Ilyas AS diutus berdakwah?", opts: ["Ba'labak", "Babilonia", "Sodom", "Madyan"], ans: 0 },
+          { q: "Apakah nama berhala utama yang disembah oleh kaum Nabi Ilyas AS?", opts: ["Latta dan Uzza", "Ba'al", "Wadd dan Suwa'", "Hubal"], ans: 1 },
+          { q: "Azab apa yang menimpa penduduk Ba'labak karena menolak dakwah Nabi Ilyas?", opts: ["Banjir bandang", "Kemarau panjang parah yang mengeringkan sumur dan tanaman", "Serangan belalang", "Badai salju"], ans: 1 },
+          { q: "Bagaimana sikap kaum Nabi Ilyas saat pertama kali didakwahi?", opts: ["Menerima dengan sukacita", "Menolak dan berusaha membunuh Nabi Ilyas", "Masuk Islam", "Berpindah agama damai"], ans: 1 },
+          { q: "Pelajaran dari kisah Nabi Ilyas AS adalah...", opts: ["Keteguhan iman dalam menghadapi penyembahan berhala di masyarakat", "Pentingnya berniaga", "Kehebatan arsitektur", "Kekuatan pasukan"], ans: 0 }
+        ]
+      },
+      {
+        num: 20, name: "Nabi Ilyasa AS", title: "Penerus Risalah Nabi Ilyas AS",
+        story: [
+          "Nabi Ilyasa AS adalah murid setia Nabi Ilyas yang meneruskan risalah tauhid dan membimbing Bani Israil hidup dalam kedamaian, keadilan, dan ketaatan penuh kepada syariat Allah SWT."
+        ],
+        quiz: [
+          { q: "Siapakah pendahulu atau guru dari Nabi Ilyasa AS?", opts: ["Nabi Musa", "Nabi Ilyas AS", "Nabi Daud", "Nabi Sulaiman"], ans: 1 },
+          { q: "Apa tugas utama yang diemban oleh Nabi Ilyasa AS?", opts: ["Melanjutkan risalah dakwah membimbing Bani Israil", "Membangun istana", "Menjadi panglima perang Mesir", "Menulis Kitab Zabur"], ans: 0 },
+          { q: "Bagaimana kondisi kaum Bani Israil di masa awal kepemimpinan Nabi Ilyasa?", opts: ["Hidup damai, subur, dan taat beribadah", "Selalu berperang", "Dilanda kelaparan abadi", "Mengungsi ke gurun"], ans: 0 },
+          { q: "Sikap apa yang selalu dijaga Nabi Ilyasa AS dalam berdakwah?", opts: ["Kesabaran dan kelembutan membimbing umat", "Kekerasan militer", "Menarik pajak tinggi", "Mengisolasi diri"], ans: 0 },
+          { q: "Dari garis nabi manakah Nabi Ilyasa AS melanjutkan perjuangan?", opts: ["Garis dakwah Nabi Ilyas", "Keturunan Fir'aun", "Kaum 'Ad", "Penduduk Sodom"], ans: 0 }
+        ]
+      },
+      {
+        num: 21, name: "Nabi Yunus AS", title: "Doa Penyesalan di Dalam Perut Ikan Paus",
+        story: [
+          "Nabi Yunus AS meninggalkan kaumnya di Ninawa dan ditelan oleh ikan paus besar di tengah badai laut. Di dalam kegelapan perut ikan paus, beliau membaca tasbih taubat hingga Allah menyelamatkannya ke daratan dan kaum Ninawa pun beriman."
+        ],
+        quiz: [
+          { q: "Di kota manakah Nabi Yunus AS diutus berdakwah?", opts: ["Ninawa", "Madyan", "Babilonia", "Sodom"], ans: 0 },
+          { q: "Hewan besar apakah yang menelan Nabi Yunus AS di tengah lautan?", opts: ["Ikan hiu putih", "Ikan paus besar", "Buaya raksasa", "Ular air"], ans: 1 },
+          { q: "Doa apakah yang dibaca Nabi Yunus AS di dalam perut ikan paus?", opts: ["Doa Nabi Musa", "Doa dzikir tasbih 'La ilaha illa anta subhanaka inni kuntu minazh-zhalimin'", "Ayat Kursi", "Doa naik kapal"], ans: 1 },
+          { q: "Bagaimana keadaan penduduk Ninawa ketika Nabi Yunus kembali?", opts: ["Mengusir Nabi Yunus", "Telah bertaubat massal dengan penuh keimanan kepada Allah", "Membangun berhala baru", "Melarikan diri"], ans: 1 },
+          { q: "Pelajaran berharga dari kisah Nabi Yunus AS adalah...", opts: ["Jangan pernah putus asa dari rahmat Allah dan pentingnya bertaubat", "Pentingnya berlayar", "Kekuatan fisik", "Kekayaan harta"], ans: 0 }
+        ]
+      },
+      {
+        num: 22, name: "Nabi Zakaria AS", title: "Doa Tulus di Masa Tua yang Dikabulkan",
+        story: [
+          "Nabi Zakaria AS merawat Siti Maryam di Baitul Maqdis. Melihat rezeki luar biasa yang diberikan Allah kepada Maryam, beliau memanjatkan doa khusyuk di masa tuanya hingga dikaruniai putra saleh bernama Yahya."
+        ],
+        quiz: [
+          { q: "Siapakah tokoh wanita suci yang diasuh oleh Nabi Zakaria AS di Baitul Maqdis?", opts: ["Siti Hajar", "Siti Maryam (ibunda Nabi Isa)", "Siti Zulaikha", "Siti Aisyah"], ans: 1 },
+          { q: "Kondisi fisik seperti apa yang dialami Nabi Zakaria saat memohon keturunan?", opts: ["Masih sangat muda", "Usia sudah sangat uzur renta dan rambut beruban", "Mengalami kebutaan", "Sakit parah"], ans: 1 },
+          { q: "Siapakah nama putra yang dianugerahkan Allah kepada Nabi Zakaria AS?", opts: ["Nabi Yahya AS", "Nabi Yusuf", "Nabi Ismail", "Nabi Ishak"], ans: 0 },
+          { q: "Bagaimana cara Nabi Zakaria memanjatkan doa kepada Allah di mihrab?", opts: ["Berteriak lantang", "Dengan suara lembut dan khusyuk di tempat sunyi", "Bernyanyi", "Menulis di dinding"], ans: 1 },
+          { q: "Pelajaran dari kisah Nabi Zakaria AS adalah...", opts: ["Jangan pernah berputus asa dalam memohon kepada Allah betapapun mustahil", "Harus rajin bekerja", "Pentingnya kekuasaan", "Menjauhi keramaian"], ans: 0 }
+        ]
+      },
+      {
+        num: 23, name: "Nabi Yahya AS", title: "Nabi yang Penyayang, Berbakti & Teguh",
+        story: [
+          "Nabi Yahya AS dianugerahi hikmah sejak kecil, sangat berbakti kepada kedua orang tuanya, penyayang terhadap sesama, serta berani menegakkan kebenaran syariat tanpa rasa takut kepada penguasa zalim."
+        ],
+        quiz: [
+          { q: "Siapakah ayah kandung dari Nabi Yahya AS?", opts: ["Nabi Musa", "Nabi Zakaria AS", "Nabi Ibrahim", "Nabi Daud"], ans: 1 },
+          { q: "Sifat mulia apa yang dianugerahkan Allah kepada Nabi Yahya sejak kecil?", opts: ["Hikmah, kelembutan hati, dan kesucian jiwa", "Keahlian sihir", "Kekuatan fisik raksasa", "Kekayaan harta"], ans: 0 },
+          { q: "Bagaimana sikap Nabi Yahya AS terhadap kedua orang tuanya?", opts: ["Sangat berbakti dan menyayangi mereka", "Acuh tak acuh", "Suka membangkang", "Tinggal berjauhan"], ans: 0 },
+          { q: "Bagaimana keberanian Nabi Yahya dalam menyampaikan kebenaran?", opts: ["Takut pada penguasa", "Sangat berani menegakkan hukum Allah tanpa rasa takut", "Hanya bicara pada orang miskin", "Menulis surat rahasia"], ans: 1 },
+          { q: "Kitab suci apa yang senantiasa dipelajari dan ditegakkan oleh Nabi Yahya?", opts: ["Kitab Taurat", "Kitab Injil", "Al-Qur'an", "Suhuf"], ans: 0 }
+        ]
+      },
+      {
+        num: 24, name: "Nabi Isa AS", title: "Al-Masih yang Lahir Tanpa Ayah & Pembawa Injil",
+        story: [
+          "Nabi Isa AS dilahirkan secara mukjizat oleh Siti Maryam tanpa ayah. Beliau berbicara sejak bayi untuk membela ibunya, membawa Kitab Injil, menyembuhkan orang buta atas izin Allah, dan diangkat ke langit oleh Allah SWT."
+        ],
+        quiz: [
+          { q: "Siapakah ibu kandung dari Nabi Isa AS?", opts: ["Siti Hajar", "Siti Maryam", "Siti Zulaikha", "Siti Sarah"], ans: 1 },
+          { q: "Kitab suci apakah yang diturunkan kepada Nabi Isa AS?", opts: ["Taurat", "Zabur", "Injil", "Al-Qur'an"], ans: 2 },
+          { q: "Mukjizat apa yang ditunjukkan Nabi Isa saat masih bayi di buaian?", opts: ["Dapat berjalan sendiri", "Berbicara menegaskan kenabiannya dan membela ibunya", "Mengeluarkan api dari tangan", "Membaca seluruh Taurat"], ans: 1 },
+          { q: "Mukjizat penyembuhan apa yang dilakukan Nabi Isa AS?", opts: ["Menyembuhkan orang buta sejak lahir dan penyakit kusta", "Menyembuhkan patah tulang", "Mengobati sakit gigi", "Menghilangkan rasa lelah"], ans: 0 },
+          { q: "Bagaimana akhir keselamatan Nabi Isa AS dari makar musuh?", opts: ["Beliau dibunuh di tiang salib", "Allah mengangkat Nabi Isa AS langsung ke langit", "Beliau melarikan diri ke Yaman", "Bersembunyi di gua"], ans: 1 }
+        ]
+      },
+      {
+        num: 25, name: "Nabi Muhammad SAW", title: "Khatamul Anbiya & Rahmatan Lil 'Alamin",
+        story: [
+          "Nabi Muhammad SAW adalah nabi penutup (Khatamul Anbiya) yang bergelar Al-Amin karena kejujurannya. Beliau menerima wahyu pertama Surah Al-'Alaq di Gua Hira dan membawa Al-Qur'an sebagai rahmat bagi seluruh alam semesta."
+        ],
+        quiz: [
+          { q: "Apa gelar mulia yang disematkan kepada Nabi Muhammad SAW karena kejujurannya?", opts: ["Al-Amin (yang terpercaya)", "Kalimullah", "Khalilullah", "As-Siddiq"], ans: 0 },
+          { q: "Di manakah Nabi Muhammad SAW menerima wahyu yang pertama kali?", opts: ["Di Gua Hira (Bukit Nur)", "Di Jabal Uhud", "Di Baitul Maqdis", "Di Madinah"], ans: 0 },
+          { q: "Surah apakah yang menjadi wahyu pertama turun kepada Nabi Muhammad SAW?", opts: ["Surah Al-Fatihah", "Surah Al-'Alaq ayat 1-5", "Surah Yasin", "Surah Al-Ikhlas"], ans: 1 },
+          { q: "Apa makna julukan Nabi Muhammad SAW sebagai Khatamul Anbiya?", opts: ["Pemimpin para raja", "Nabi dan rasul penutup (terakhir)", "Panglima perang", "Guru besar"], ans: 1 },
+          { q: "Kitab suci agung apakah yang diwahyukan kepada Nabi Muhammad SAW?", opts: ["Kitab Taurat", "Kitab Injil", "Kitab Zabur", "Al-Qur'an Al-Karim"], ans: 3 }
+        ]
+      }
+    ];
+
+    let activeProphet = null, qIdx = 0, qScore = 0;
+
+    function renderProphetGrid() {
+      const q = document.getElementById('search-prophet').value.toLowerCase();
+      document.getElementById('prophet-grid').innerHTML = prophetsData
+        .filter(p => p.name.toLowerCase().includes(q) || p.title.toLowerCase().includes(q))
+        .map(p => `
+          <div class="item-card" style="cursor:pointer;" onclick="openProphet(${p.num})">
+            <span class="badge-gold">Nabi ke-${p.num}</span>
+            <h3 style="color: var(--gold-soft); margin-bottom: 4px;">${p.name}</h3>
+            <p style="font-size: 0.82rem; color: var(--text-muted);">${p.title}</p>
+          </div>
+        `).join('');
+    }
+    renderProphetGrid();
+
+    function openProphet(num) {
+      playUISound();
+      activeProphet = prophetsData.find(p => p.num === num);
+      document.getElementById('prophet-list-view').classList.add('hidden');
+      document.getElementById('prophet-detail-view').classList.remove('hidden');
+      document.getElementById('detail-badge').textContent = `Nabi ke-${activeProphet.num}`;
+      document.getElementById('detail-title').textContent = activeProphet.name;
+      document.getElementById('detail-subtitle').textContent = activeProphet.title;
+      document.getElementById('detail-story').innerHTML = activeProphet.story.map(p => `<p style="margin-bottom:14px; text-align:justify;">${p}</p>`).join('');
+      document.getElementById('quiz-playground').classList.add('hidden');
+      document.getElementById('quiz-result-box').classList.add('hidden');
+      document.getElementById('start-quiz-btn').classList.remove('hidden');
+      openSection('nabi');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function backToProphetList() {
+      playUISound();
+      document.getElementById('prophet-detail-view').classList.add('hidden');
+      document.getElementById('prophet-list-view').classList.remove('hidden');
+    }
+
+    function startProphetQuiz() {
+      playUISound();
+      qIdx = 0; qScore = 0;
+      document.getElementById('start-quiz-btn').classList.add('hidden');
+      document.getElementById('quiz-result-box').classList.add('hidden');
+      document.getElementById('quiz-playground').classList.remove('hidden');
+      loadQuizQuestion();
+    }
+
+    function loadQuizQuestion() {
+      const qObj = activeProphet.quiz[qIdx];
+      document.getElementById('quiz-progress').textContent = `Soal ${qIdx + 1} dari ${activeProphet.quiz.length}`;
+      document.getElementById('quiz-question-text').textContent = qObj.q;
+      document.getElementById('quiz-feedback-msg').textContent = '';
+      document.getElementById('next-question-btn').classList.add('hidden');
+      document.getElementById('quiz-options-container').innerHTML = qObj.opts.map((o, i) => `
+        <button type="button" class="quiz-option" onclick="answerQuiz(${i}, this)">${o}</button>
+      `).join('');
+    }
+
+    function answerQuiz(idx, btn) {
+      const qObj = activeProphet.quiz[qIdx];
+      const btns = document.querySelectorAll('.quiz-option');
+      btns.forEach(b => b.disabled = true);
+      btns[qObj.ans].classList.add('correct');
+      if (idx === qObj.ans) {
+        playUISound('success');
+        qScore += 20;
+        document.getElementById('quiz-feedback-msg').textContent = '✅ MasyaAllah, Benar! (+20 Poin)';
+        document.getElementById('quiz-feedback-msg').style.color = '#10b981';
+      } else {
+        playUISound();
+        btn.classList.add('wrong');
+        document.getElementById('quiz-feedback-msg').textContent = '❌ Kurang tepat, tetap semangat!';
+        document.getElementById('quiz-feedback-msg').style.color = '#fb7185';
+      }
+      document.getElementById('next-question-btn').classList.remove('hidden');
+    }
+
+    function nextQuizQuestion() {
+      qIdx++;
+      if (qIdx < activeProphet.quiz.length) loadQuizQuestion();
+      else {
+        document.getElementById('quiz-playground').classList.add('hidden');
+        document.getElementById('quiz-result-box').classList.remove('hidden');
+        document.getElementById('quiz-final-heading').textContent = `Selesai! Kamu memperoleh +${qScore} Poin`;
+        updateScore(qScore);
+      }
+    }
+
+    const haditsData = [
+      { id: 'h1', topic: "Niat & Keikhlasan", arab: "إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ", text: "Sesungguhnya setiap amal perbuatan tergantung pada niatnya.", source: "HR. Bukhari & Muslim" },
+      { id: 'h2', topic: "Menuntut Ilmu", arab: "مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ", text: "Barangsiapa menempuh jalan untuk menuntut ilmu, Allah mudahkan baginya jalan menuju surga.", source: "HR. Muslim" },
+      { id: 'h3', topic: "Sebaik-baik Manusia", arab: "خَيْرُ النَّاسِ أَنْفَعُهُمْ لِلنَّاسِ", text: "Sebaik-baik manusia adalah yang paling bermanfaat bagi manusia lainnya.", source: "HR. Ahmad" },
+      { id: 'h4', topic: "Senyum Sedekah", arab: "تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ", text: "Senyummu di hadapan saudaramu adalah sedekah bagimu.", source: "HR. Tirmidzi" }
+    ];
+
+    const doaData = [
+      { id: 'd1', title: "Doa Dimudahkan Ujian & Pemahaman", arab: "رَبِّ زِدْنِي عِلْمًا وَارْزُقْنِي فَهْمًا", text: "Ya Tuhanku, tambahkanlah ilmu kepadaku dan berilah aku karunia untuk memahaminya." },
+      { id: 'd2', title: "Doa Kelancaran Presentasi & Urusan", arab: "رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي", text: "Ya Tuhanku, lapangkanlah dadaku dan mudahkanlah urusanku." },
+      { id: 'd3', title: "Doa Ketenangan Saat Overthinking", arab: "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالحَزَنِ", text: "Ya Allah, aku berlindung kepada-Mu dari rasa sedih dan cemas." },
+      { id: 'd4', title: "Doa Kedua Orang Tua", arab: "رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ وَارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا", text: "Ya Tuhanku, ampunilah dosaku dan dosa kedua orang tuaku, sayangilah mereka." }
+    ];
+
+    function toggleFavorite(id, title, content) {
+      playUISound('success');
+      const idx = favorites.findIndex(f => f.id === id);
+      if (idx > -1) favorites.splice(idx, 1);
+      else favorites.push({ id, title, content });
+      localStorage.setItem('bekalLangitFavs', JSON.stringify(favorites));
+      renderHadits();
+      renderDoa();
+      renderFavorites();
+    }
+
+    function shareItemWA(title, text) {
+      playUISound();
+      const msg = encodeURIComponent(`✨ *${title}* (BekalLangit)\n\n"${text}"`);
+      window.open(`https://wa.me/?text=${msg}`, '_blank');
+    }
+
+    function renderHadits() {
+      const q = document.getElementById('search-hadits').value.toLowerCase();
+      document.getElementById('hadits-container').innerHTML = haditsData
+        .filter(h => h.topic.toLowerCase().includes(q) || h.text.toLowerCase().includes(q))
+        .map(h => {
+          const isFav = favorites.some(f => f.id === h.id);
+          return `
+            <div class="item-card">
+              <span class="badge-gold">${h.topic}</span>
+              <p class="arabic-text">${h.arab}</p>
+              <p style="font-size: 0.92rem; margin-bottom: 8px;">"${h.text}"</p>
+              <small style="color: var(--cyan-accent); font-weight: 700;">${h.source}</small>
+              <div class="card-actions">
+                <button type="button" class="btn-ghost" onclick="toggleFavorite('${h.id}', '${h.topic}', '${h.text}')">${isFav ? '⭐ Tersimpan' : '☆ Favorit'}</button>
+                <button type="button" class="btn-ghost" onclick="shareItemWA('${h.topic}', '${h.text}')">📲 Share WA</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+    }
+    renderHadits();
+
+    function renderDoa() {
+      const q = document.getElementById('search-doa').value.toLowerCase();
+      document.getElementById('doa-container').innerHTML = doaData
+        .filter(d => d.title.toLowerCase().includes(q) || d.text.toLowerCase().includes(q))
+        .map(d => {
+          const isFav = favorites.some(f => f.id === d.id);
+          return `
+            <div class="item-card">
+              <span class="badge-gold">Doa Harian</span>
+              <h3 style="font-size: 1.05rem;">${d.title}</h3>
+              <p class="arabic-text">${d.arab}</p>
+              <p style="font-size: 0.9rem; margin-bottom: 8px;">Artinya: "${d.text}"</p>
+              <div class="card-actions">
+                <button type="button" class="btn-ghost" onclick="toggleFavorite('${d.id}', '${d.title}', '${d.text}')">${isFav ? '⭐ Tersimpan' : '☆ Favorit'}</button>
+                <button type="button" class="btn-ghost" onclick="shareItemWA('${d.title}', '${d.text}')">📲 Share WA</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+    }
+    renderDoa();
+
+    const gameRounds = [
+      { title: "Doa Menuntut Ilmu", words: ["Ya Tuhanku,", "tambahkanlah", "ilmu", "kepadaku", "dan berilah", "pemahaman"] },
+      { title: "Doa Kelancaran Urusan", words: ["Ya Tuhanku,", "lapangkanlah", "dadaku", "dan mudahkanlah", "urusanku"] },
+      { title: "Hadits Niat", words: ["Sesungguhnya", "setiap", "amal", "tergantung", "pada", "niatnya"] }
+    ];
+    let gameIdx = 0, userSentence = [];
+
+    function initGameRound() {
+      const round = gameRounds[gameIdx];
+      userSentence = [];
+      document.getElementById('game-title').textContent = round.title;
+      document.getElementById('game-feedback').textContent = '';
+      document.getElementById('answer-slot').innerHTML = '';
+      const shuffled = [...round.words].sort(() => Math.random() - 0.5);
+      document.getElementById('word-bank').innerHTML = shuffled.map((w, i) => `
+        <button type="button" class="word-chip" id="chip-${i}" onclick="selectWord('${w}', 'chip-${i}')">${w}</button>
+      `).join('');
+    }
+
+    function selectWord(word, chipId) {
+      playUISound();
+      document.getElementById(chipId).classList.add('used');
+      userSentence.push(word);
+      document.getElementById('answer-slot').innerHTML = userSentence.map(w => `<span class="word-chip">${w}</span>`).join('');
+    }
+
+    function resetGameRound() { playUISound(); initGameRound(); }
+
+    function checkGameAnswer() {
+      const target = gameRounds[gameIdx].words.join(' ');
+      const attempt = userSentence.join(' ');
+      const fb = document.getElementById('game-feedback');
+      if (attempt === target) {
+        playUISound('success');
+        fb.textContent = '🎉 MasyaAllah, Susunan Tepat! (+30 Poin)';
+        fb.style.color = '#10b981';
+        updateScore(30);
+      } else {
+        playUISound();
+        fb.textContent = '❌ Susunan belum tepat, coba klik Reset Kata!';
+        fb.style.color = '#fb7185';
+      }
+    }
+
+    function nextGameRound() {
+      playUISound();
+      gameIdx = (gameIdx + 1) % gameRounds.length;
+      initGameRound();
+    }
+    initGameRound();
+
+    function addJournal() {
+      const txt = document.getElementById('journal-input').value.trim();
+      if (!txt) return;
+      playUISound('success');
+      journals.unshift({ date: new Date().toLocaleDateString('id-ID'), text: txt });
+      localStorage.setItem('bekalLangitJournals', JSON.stringify(journals));
+      document.getElementById('journal-input').value = '';
+      renderJournals();
+    }
+
+    function renderJournals() {
+      const box = document.getElementById('journal-list');
+      box.innerHTML = journals.length ? journals.map(j => `
+        <div style="padding:10px; border-radius:12px; background:rgba(0,0,0,0.2); margin-bottom:8px; font-size:0.86rem;">
+          <small style="color:var(--gold-primary);">${j.date}</small>
+          <p>${j.text}</p>
+        </div>
+      `).join('') : '<p style="font-size:0.84rem; color:var(--text-muted);">Belum ada catatan jurnal.</p>';
+    }
+
+    function renderFavorites() {
+      const box = document.getElementById('favorites-list');
+      box.innerHTML = favorites.length ? favorites.map(f => `
+        <div style="padding:10px; border-radius:12px; background:rgba(245,196,81,0.1); border:1px solid var(--border-gold); margin-bottom:8px; font-size:0.86rem;">
+          <strong style="color:var(--gold-soft);">${f.title}</strong>
+          <p style="margin-top:4px;">"${f.content}"</p>
+        </div>
+      `).join('') : '<p style="font-size:0.84rem; color:var(--text-muted);">Belum ada doa atau hadits yang difavoritkan.</p>';
+    }
+
+    function setDailyReminder() {
+      playUISound('success');
+      const time = document.getElementById('reminder-time').value;
+      document.getElementById('reminder-status').textContent = `✅ Pengingat harian diset pada pukul ${time}.`;
+    }
+
+    function renderBadges() {
+      const badges = [
+        { name: "🌟 Penjelajah Awal", ok: true },
+        { name: "🏆 Skor 50+", ok: totalScore >= 50 },
+        { name: "🔥 Master 100+ Poin", ok: totalScore >= 100 },
+        { name: "⭐ Kolektor Favorit", ok: favorites.length >= 1 }
+      ];
+      document.getElementById('badges-list').innerHTML = badges.map(b => `
+        <span class="pill" style="opacity: ${b.ok ? '1' : '0.4'};">${b.ok ? '✅' : '🔒'} ${b.name}</span>
+      `).join('');
+    }
+
+    if (currentUser) initApp();
+  </script>
+</body>
+</html>
